@@ -12,7 +12,7 @@ interface RollingNavTextProps {
  */
 export function RollingNavText({
   label,
-  hoverColor = '#1E6B52',
+  hoverColor = '#2E6F56',
   className = '',
 }: RollingNavTextProps) {
   return (

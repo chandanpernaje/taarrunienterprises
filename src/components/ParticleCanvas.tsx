@@ -10,7 +10,7 @@ interface ParticleNode {
 }
 
 /**
- * Lightweight interactive particle constellation background inspired by taarruni.com's particles.js hero.
+ * Subtle light-mode particle constellation background inspired by taarruni.com's particles.js hero.
  */
 export default function ParticleCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -22,7 +22,7 @@ export default function ParticleCanvas() {
     if (!ctx) return;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const palette = ['rgba(30,107,82,0.34)', 'rgba(196,56,43,0.28)', 'rgba(24,28,31,0.22)'];
+    const palette = ['rgba(46,111,86,0.28)', 'rgba(200,75,59,0.22)', 'rgba(31,36,33,0.16)'];
 
     let width = 0;
     let height = 0;
@@ -42,13 +42,13 @@ export default function ParticleCanvas() {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const targetCount = width < 640 ? 22 : width < 1024 ? 36 : 52;
+      const targetCount = width < 640 ? 20 : width < 1024 ? 34 : 48;
       nodes = Array.from({ length: targetCount }, (_, i) => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.65,
-        vy: (Math.random() - 0.5) * 0.65,
-        radius: 1.8 + Math.random() * 2.1,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: (Math.random() - 0.5) * 0.55,
+        radius: 1.8 + Math.random() * 2,
         color: palette[i % palette.length],
       }));
     };
@@ -64,11 +64,11 @@ export default function ParticleCanvas() {
             const dx = node.x - pointer.x;
             const dy = node.y - pointer.y;
             const distSq = dx * dx + dy * dy;
-            if (distSq > 0 && distSq < 15000) {
-              const force = (15000 - distSq) / 15000;
+            if (distSq > 0 && distSq < 14000) {
+              const force = (14000 - distSq) / 14000;
               const dist = Math.sqrt(distSq);
-              node.x += (dx / dist) * force * 2.2;
-              node.y += (dy / dist) * force * 2.2;
+              node.x += (dx / dist) * force * 2;
+              node.y += (dy / dist) * force * 2;
             }
           }
 
@@ -91,12 +91,12 @@ export default function ParticleCanvas() {
           const dx = node.x - other.x;
           const dy = node.y - other.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 135) {
-            const alpha = (1 - dist / 135) * 0.14;
+          if (dist < 130) {
+            const alpha = (1 - dist / 130) * 0.1;
             ctx.beginPath();
             ctx.moveTo(node.x, node.y);
             ctx.lineTo(other.x, other.y);
-            ctx.strokeStyle = `rgba(24, 28, 31, ${alpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(31, 36, 33, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -139,7 +139,7 @@ export default function ParticleCanvas() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 w-full h-full z-0 opacity-85"
+      className="pointer-events-none absolute inset-0 w-full h-full z-0 opacity-80"
     />
   );
 }
