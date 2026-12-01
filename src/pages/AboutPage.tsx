@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, ChevronDown, Globe2, MapPin, ShieldCheck, Sparkles } from 'lucide-react';
 import { assetPath, OFFICES, TAARRUNI_ABOUT } from '../data/taarruniData';
 import { Link } from '../router';
+import HighlightsShowcase from '../components/HighlightsShowcase';
 import PageBanner from '../components/PageBanner';
 import RevealOnScroll from '../components/RevealOnScroll';
 
@@ -66,18 +67,8 @@ export default function AboutPage() {
                   </div>
                 </div>
 
-                <div className="mt-8 grid grid-cols-2 gap-4">
-                  {TAARRUNI_ABOUT.highlights.map((item) => (
-                    <div
-                      key={item.label}
-                      className="rounded-2xl bg-[#FAF9F6] border border-[#1F2421]/10 p-5"
-                    >
-                      <p className="font-display text-2xl md:text-3xl font-semibold text-[#1F2421] tabular-nums mb-1">
-                        {item.value}
-                      </p>
-                      <p className="text-xs sm:text-sm text-[#5A605D]">{item.label}</p>
-                    </div>
-                  ))}
+                <div className="mt-8">
+                  <HighlightsShowcase variant="compact" />
                 </div>
               </RevealOnScroll>
             </div>

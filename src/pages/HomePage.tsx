@@ -12,6 +12,7 @@ import {
 } from '../data/taarruniData';
 import { Link, useRouter } from '../router';
 import Hero3DStage, { type HeroThemeConfig } from '../components/Hero3DStage';
+import HighlightsShowcase from '../components/HighlightsShowcase';
 import ParticleCanvas from '../components/ParticleCanvas';
 import RevealOnScroll from '../components/RevealOnScroll';
 import { StaggeredRollingLabel } from '../components/RollingText';
@@ -680,22 +681,7 @@ export default function HomePage() {
             </RevealOnScroll>
           </div>
 
-          <RevealOnScroll>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#1F2421]/10 rounded-2xl overflow-hidden border border-[#1F2421]/10">
-              {TAARRUNI_ABOUT.highlights.map((item, idx) => (
-                <div key={item.label} className="bg-[#FAF9F6] p-6 sm:p-8">
-                  <p
-                    className={`font-display text-3xl md:text-4xl font-semibold tabular-nums mb-2 ${
-                      idx % 2 === 0 ? 'text-[#2E6F56]' : 'text-[#C84B3B]'
-                    }`}
-                  >
-                    {item.value}
-                  </p>
-                  <p className="text-sm text-[#5A605D]">{item.label}</p>
-                </div>
-              ))}
-            </div>
-          </RevealOnScroll>
+          <HighlightsShowcase variant="wide" />
         </div>
       </section>
 
