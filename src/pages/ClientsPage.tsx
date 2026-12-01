@@ -100,17 +100,17 @@ export default function ClientsPage() {
       {/* Complete Testimonials Grid */}
       <section
         id="testimonials"
-        className="bg-[#1D2426] text-white py-20 md:py-28 border-t border-white/10 scroll-mt-20 xl:scroll-mt-24"
+        className="bg-[#F5F1EA] text-[#1F2421] py-20 md:py-28 border-t border-[#1F2421]/10 scroll-mt-20 xl:scroll-mt-24"
       >
         <div className="w-full max-w-[1920px] mx-auto px-5 sm:px-8 md:px-10 xl:px-[100px]">
           <RevealOnScroll>
             <div className="mb-12 md:mb-16">
-              <p className="inline-flex items-center gap-2.5 text-sm font-semibold uppercase tracking-widest text-[#E56B5B] mb-3">
+              <p className="inline-flex items-center gap-2.5 text-sm font-semibold uppercase tracking-widest text-[#C84B3B] mb-3">
                 <span className="w-2 h-2 rounded-full bg-[#C84B3B]" aria-hidden="true" />
                 Client Speak
               </p>
               <h2
-                className="font-display font-medium text-white leading-[1.05] tracking-[-0.025em]"
+                className="font-display font-medium text-[#1F2421] leading-[1.05] tracking-[-0.025em]"
                 style={{ fontSize: 'clamp(2.25rem, 4.6vw, 4.75rem)' }}
               >
                 Words of appreciation
@@ -127,13 +127,13 @@ export default function ClientsPage() {
 
               return (
                 <RevealOnScroll key={item.name} delay={Math.min(idx * 0.04, 0.2)}>
-                  <blockquote className="abox-testimonial-card h-full p-8 md:p-10 min-h-[320px] flex flex-col justify-between shadow-lg">
+                  <blockquote className="abox-testimonial-card h-full p-8 md:p-10 min-h-[320px] flex flex-col justify-between shadow-2xs">
                     <div className="pr-8">
                       <span
                         aria-hidden="true"
                         className="block w-8 h-1 rounded-full bg-[#C84B3B] mb-5"
                       />
-                      <p className="text-base md:text-lg leading-[1.65] font-normal text-white/95">
+                      <p className="text-base md:text-lg leading-[1.65] font-normal text-[#1F2421]">
                         “{displayQuote}”
                       </p>
                       {isLong && (
@@ -145,7 +145,7 @@ export default function ClientsPage() {
                               [item.name]: !prev[item.name],
                             }))
                           }
-                          className="mt-3 text-sm font-semibold text-[#F6B2A8] hover:text-white hover:underline cursor-pointer bg-transparent border-0 p-0 transition-colors"
+                          className="mt-3 text-sm font-semibold text-[#2E6F56] hover:text-[#C84B3B] hover:underline cursor-pointer bg-transparent border-0 p-0 transition-colors"
                         >
                           {isExpanded ? 'Read less' : 'Read full review'}
                         </button>
@@ -153,12 +153,12 @@ export default function ClientsPage() {
                     </div>
 
                     <div className="mt-8">
-                      <div className="abox-testimonial-line w-40 h-[2px] bg-[#C84B3B]/80 mb-5" />
+                      <div className="abox-testimonial-line w-40 h-[2px] bg-[#C84B3B]/65 mb-5" />
                       <footer className="flex flex-col gap-0.5">
-                        <cite className="not-italic font-display text-base md:text-lg font-bold tracking-wider uppercase text-white">
+                        <cite className="not-italic font-display text-base md:text-lg font-bold tracking-wider uppercase text-[#1F2421]">
                           {item.name}
                         </cite>
-                        <span className="abox-testimonial-muted text-sm md:text-base text-[#CFE0D9]">
+                        <span className="abox-testimonial-muted text-sm md:text-base text-[#2E6F56] font-medium">
                           {item.designation}
                         </span>
                       </footer>

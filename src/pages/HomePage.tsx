@@ -788,18 +788,18 @@ export default function HomePage() {
       <section
         aria-roledescription="carousel"
         aria-label="Client testimonials"
-        className="bg-[#1D2426] text-white py-20 md:py-28 border-t border-white/10"
+        className="bg-[#F5F1EA] text-[#1F2421] py-20 md:py-28 border-t border-[#1F2421]/10"
       >
         <div className="w-full max-w-[1920px] mx-auto px-5 sm:px-8 md:px-10 xl:px-[100px]">
           <RevealOnScroll>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-14">
               <div>
-                <p className="inline-flex items-center gap-2.5 text-sm font-semibold uppercase tracking-widest text-[#E56B5B] mb-3">
+                <p className="inline-flex items-center gap-2.5 text-sm font-semibold uppercase tracking-widest text-[#C84B3B] mb-3">
                   <span className="w-2 h-2 rounded-full bg-[#C84B3B]" aria-hidden="true" />
                   Client Speak
                 </p>
                 <h2
-                  className="font-display font-medium text-white leading-[1.04] tracking-[-0.025em]"
+                  className="font-display font-medium text-[#1F2421] leading-[1.04] tracking-[-0.025em]"
                   style={{ fontSize: 'clamp(2.25rem, 4.8vw, 5rem)' }}
                 >
                   Words of appreciation
@@ -807,7 +807,7 @@ export default function HomePage() {
               </div>
 
               <div className="flex items-center gap-3 shrink-0">
-                <span className="font-mono tabular-nums text-sm text-[#B8C4C1] mr-2">
+                <span className="font-mono tabular-nums text-sm text-[#5A605D] mr-2">
                   {String(testimonialIdx + 1).padStart(2, '0')} /{' '}
                   {String(TESTIMONIALS.length).padStart(2, '0')}
                 </span>
@@ -815,7 +815,7 @@ export default function HomePage() {
                   type="button"
                   onClick={() => goToTestimonial(testimonialIdx - 1, -1)}
                   aria-label="Previous testimonial"
-                  className="w-12 h-12 rounded-full border border-white/20 bg-white/10 flex items-center justify-center text-white hover:bg-[#C84B3B] hover:border-[#C84B3B] transition-colors cursor-pointer"
+                  className="w-12 h-12 rounded-full border border-[#1F2421]/18 bg-white flex items-center justify-center text-[#1F2421] hover:bg-[#2E6F56] hover:border-[#2E6F56] hover:text-white transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                 </button>
@@ -823,7 +823,7 @@ export default function HomePage() {
                   type="button"
                   onClick={() => goToTestimonial(testimonialIdx + 1, 1)}
                   aria-label="Next testimonial"
-                  className="w-12 h-12 rounded-full border border-white/20 bg-white/10 flex items-center justify-center text-white hover:bg-[#C84B3B] hover:border-[#C84B3B] transition-colors cursor-pointer"
+                  className="w-12 h-12 rounded-full border border-[#1F2421]/18 bg-white flex items-center justify-center text-[#1F2421] hover:bg-[#2E6F56] hover:border-[#2E6F56] hover:text-white transition-colors cursor-pointer"
                 >
                   <ArrowRight className="w-4 h-4" />
                 </button>
@@ -841,14 +841,14 @@ export default function HomePage() {
                 animate="center"
                 exit="exit"
                 transition={{ duration: 0.36, ease: EASE_HERO }}
-                className="abox-testimonial-card w-full p-8 md:p-12 lg:p-14 min-h-[320px] flex flex-col justify-between shadow-lg"
+                className="abox-testimonial-card w-full p-8 md:p-12 lg:p-14 min-h-[320px] flex flex-col justify-between shadow-2xs"
               >
                 <div className="pr-8 max-w-4xl">
                   <span
                     aria-hidden="true"
                     className="block w-10 h-1 rounded-full bg-[#C84B3B] mb-6"
                   />
-                  <p className="text-lg md:text-[22px] leading-[1.6] font-normal text-white/95">
+                  <p className="text-lg md:text-[22px] leading-[1.6] font-normal text-[#1F2421]">
                     “{activeDisplayQuote}”
                   </p>
                   {isActiveTestimonialLong && (
@@ -860,7 +860,7 @@ export default function HomePage() {
                           [activeTestimonial.name]: !prev[activeTestimonial.name],
                         }))
                       }
-                      className="mt-4 text-sm font-semibold text-[#F6B2A8] hover:text-white hover:underline cursor-pointer bg-transparent border-0 p-0 transition-colors"
+                      className="mt-4 text-sm font-semibold text-[#2E6F56] hover:text-[#C84B3B] hover:underline cursor-pointer bg-transparent border-0 p-0 transition-colors"
                     >
                       {isCurrentTestimonialExpanded ? 'Read less' : 'Read full review'}
                     </button>
@@ -868,12 +868,12 @@ export default function HomePage() {
                 </div>
 
                 <div className="mt-8">
-                  <div className="abox-testimonial-line w-48 h-[2px] bg-[#C84B3B]/80 mb-6" />
+                  <div className="abox-testimonial-line w-48 h-[2px] bg-[#C84B3B]/65 mb-6" />
                   <footer className="flex flex-col gap-1">
-                    <cite className="not-italic font-display text-lg font-bold tracking-wider uppercase text-white">
+                    <cite className="not-italic font-display text-lg font-bold tracking-wider uppercase text-[#1F2421]">
                       {activeTestimonial.name}
                     </cite>
-                    <span className="abox-testimonial-muted text-base text-[#CFE0D9]">
+                    <span className="abox-testimonial-muted text-base text-[#2E6F56] font-medium">
                       {activeTestimonial.designation}
                     </span>
                   </footer>
@@ -895,8 +895,8 @@ export default function HomePage() {
                   onClick={() => goToTestimonial(idx, idx >= testimonialIdx ? 1 : -1)}
                   className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                     isCurrent
-                      ? 'w-8 bg-[#C84B3B]'
-                      : 'w-2 bg-white/30 hover:bg-white/60'
+                      ? 'w-8 bg-[#2E6F56]'
+                      : 'w-2 bg-[#1F2421]/20 hover:bg-[#C84B3B]/60'
                   }`}
                 />
               );
