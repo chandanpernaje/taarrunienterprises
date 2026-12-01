@@ -246,7 +246,7 @@ export default function Footer({ showLeadBanner = true }: FooterProps) {
           </div>
 
           <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/55">
-            <p>Copyright © 2025 Taarruni Design Solutions. All rights reserved.</p>
+            <p>Copyright © 2026 Taarruni Design Solutions. All rights reserved.</p>
             <p>Bangalore · Kolkata · California</p>
           </div>
         </div>
