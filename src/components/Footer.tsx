@@ -48,16 +48,16 @@ export default function Footer({ showLeadBanner = true }: FooterProps) {
         </section>
       )}
 
-      {/* Corporate Charcoal Footer (#1A2022) */}
-      <footer className="bg-[#1A2022] text-white py-16 md:py-20 border-t border-white/10">
+      {/* Light Grey Corporate Footer (#EAECEF) */}
+      <footer className="bg-[#EAECEF] text-[#1F2421] py-16 md:py-20 border-t border-[#1F2421]/10">
         <div className="w-full max-w-[1920px] mx-auto px-5 sm:px-8 md:px-10 xl:px-[100px]">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-white/12">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-[#1F2421]/12">
             {/* Brand + Corporate Emblem */}
             <div className="md:col-span-4 flex flex-col justify-between gap-8">
               <div>
                 <Link
                   to="/"
-                  className="inline-block bg-white rounded-xl border border-white/15 px-4 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2E6F56]"
+                  className="inline-block bg-white rounded-xl border border-[#1F2421]/10 px-4 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2E6F56]"
                 >
                   <img
                     src={assetPath('images/taarruni_logo.png')}
@@ -65,7 +65,7 @@ export default function Footer({ showLeadBanner = true }: FooterProps) {
                     className="h-9 w-auto object-contain"
                   />
                 </Link>
-                <p className="mt-5 text-sm text-white/70 leading-relaxed max-w-sm">
+                <p className="mt-5 text-sm text-[#4A504D] leading-relaxed max-w-sm">
                   Taarruni Design Solutions (TDS) is a leading Multimedia, web solutions provider
                   and SEM company in India. A one-stop Web solution for web development and
                   Internet Application Development.
@@ -75,7 +75,7 @@ export default function Footer({ showLeadBanner = true }: FooterProps) {
                     href="http://discovery.ariba.com/profile/AN01045665902"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3.5 py-1.5 rounded-full bg-white/8 border border-white/15 text-[11px] font-medium text-white/90 hover:border-[#2E6F56] hover:bg-[#2E6F56]/25 transition-colors"
+                    className="px-3.5 py-1.5 rounded-full bg-white border border-[#1F2421]/12 text-[11px] font-medium text-[#1F2421] hover:border-[#2E6F56] hover:text-[#2E6F56] transition-colors"
                   >
                     Ariba Discovery Verified
                   </a>
@@ -83,7 +83,7 @@ export default function Footer({ showLeadBanner = true }: FooterProps) {
                     href="https://www.nsrcel.org/start-up/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3.5 py-1.5 rounded-full bg-white/8 border border-white/15 text-[11px] font-medium text-white/90 hover:border-[#C84B3B] hover:bg-[#C84B3B]/25 transition-colors"
+                    className="px-3.5 py-1.5 rounded-full bg-white border border-[#1F2421]/12 text-[11px] font-medium text-[#1F2421] hover:border-[#C84B3B] hover:text-[#C84B3B] transition-colors"
                   >
                     NSRCEL · IIM Bangalore
                   </a>
@@ -102,21 +102,21 @@ export default function Footer({ showLeadBanner = true }: FooterProps) {
                   fillRule="evenodd"
                   clipRule="evenodd"
                   d="M0 0H60V60H0V0ZM120 120V60H60V120H0V180H60V120H120ZM180 180V120H120V180V240H180V180Z"
-                  fill="#FFFFFF"
+                  fill="#1F2421"
                 />
               </svg>
             </div>
 
             {/* Services Links */}
             <div className="md:col-span-2">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#E56B5B] mb-5">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#C84B3B] mb-5">
                 Services
               </p>
-              <ul className="space-y-3 text-sm text-white/80">
+              <ul className="space-y-3 text-sm text-[#1F2421]/85">
                 <li>
                   <Link
                     to="/services/marketing"
-                    className="hover:text-[#7FD4B0] transition-colors"
+                    className="hover:text-[#2E6F56] transition-colors"
                   >
                     Marketing Solutions
                   </Link>
@@ -124,7 +124,7 @@ export default function Footer({ showLeadBanner = true }: FooterProps) {
                 <li>
                   <Link
                     to="/services/it-solutions"
-                    className="hover:text-[#7FD4B0] transition-colors"
+                    className="hover:text-[#2E6F56] transition-colors"
                   >
                     IT Solutions
                   </Link>
@@ -132,7 +132,7 @@ export default function Footer({ showLeadBanner = true }: FooterProps) {
                 <li>
                   <Link
                     to="/services/all-india-branding"
-                    className="hover:text-[#7FD4B0] transition-colors"
+                    className="hover:text-[#2E6F56] transition-colors"
                   >
                     All India Branding
                   </Link>
@@ -140,13 +140,13 @@ export default function Footer({ showLeadBanner = true }: FooterProps) {
                 <li>
                   <Link
                     to="/services/architectural-civil"
-                    className="hover:text-[#7FD4B0] transition-colors"
+                    className="hover:text-[#2E6F56] transition-colors"
                   >
                     Architectural & Civil
                   </Link>
                 </li>
                 <li>
-                  <Link to="/services" className="font-medium text-[#7FD4B0] hover:underline">
+                  <Link to="/services" className="font-medium text-[#2E6F56] hover:underline">
                     All Services →
                   </Link>
                 </li>
@@ -155,52 +155,52 @@ export default function Footer({ showLeadBanner = true }: FooterProps) {
 
             {/* Quick Links */}
             <div className="md:col-span-2">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#7FD4B0] mb-5">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#2E6F56] mb-5">
                 Quick Links
               </p>
-              <ul className="space-y-3 text-sm text-white/80">
+              <ul className="space-y-3 text-sm text-[#1F2421]/85">
                 <li>
-                  <Link to="/" className="hover:text-[#7FD4B0] transition-colors">
+                  <Link to="/" className="hover:text-[#2E6F56] transition-colors">
                     Home
                   </Link>
                 </li>
                 <li>
-                  <Link to="/about" className="hover:text-[#7FD4B0] transition-colors">
+                  <Link to="/about" className="hover:text-[#2E6F56] transition-colors">
                     About Us
                   </Link>
                 </li>
                 <li>
-                  <Link to="/portfolio" className="hover:text-[#7FD4B0] transition-colors">
+                  <Link to="/portfolio" className="hover:text-[#2E6F56] transition-colors">
                     Portfolio
                   </Link>
                 </li>
                 <li>
-                  <Link to="/clients" className="hover:text-[#7FD4B0] transition-colors">
+                  <Link to="/clients" className="hover:text-[#2E6F56] transition-colors">
                     Clients
                   </Link>
                 </li>
                 <li>
-                  <Link to="/process" className="hover:text-[#7FD4B0] transition-colors">
+                  <Link to="/process" className="hover:text-[#2E6F56] transition-colors">
                     Our Process
                   </Link>
                 </li>
                 <li>
-                  <Link to="/careers" className="hover:text-[#7FD4B0] transition-colors">
+                  <Link to="/careers" className="hover:text-[#2E6F56] transition-colors">
                     Careers
                   </Link>
                 </li>
                 <li>
-                  <Link to="/blog" className="hover:text-[#7FD4B0] transition-colors">
+                  <Link to="/blog" className="hover:text-[#2E6F56] transition-colors">
                     Blog & Insights
                   </Link>
                 </li>
                 <li>
-                  <Link to="/contact" className="hover:text-[#7FD4B0] transition-colors">
+                  <Link to="/contact" className="hover:text-[#2E6F56] transition-colors">
                     Contact Us
                   </Link>
                 </li>
                 <li>
-                  <Link to="/privacy-policy" className="hover:text-[#7FD4B0] transition-colors">
+                  <Link to="/privacy-policy" className="hover:text-[#2E6F56] transition-colors">
                     Privacy Policy
                   </Link>
                 </li>
@@ -209,34 +209,34 @@ export default function Footer({ showLeadBanner = true }: FooterProps) {
 
             {/* Head Office & USA Office */}
             <div className="md:col-span-4 space-y-5">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#E56B5B]">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#C84B3B]">
                 Contact Us
               </p>
-              <div className="text-sm text-white/75 space-y-3">
+              <div className="text-sm text-[#4A504D] space-y-3">
                 <p>
-                  <strong className="text-white font-medium">Head Office:</strong> Taarruni
+                  <strong className="text-[#1F2421] font-medium">Head Office:</strong> Taarruni
                   Design Solutions, No. 67/1-1, “PRAVARA”, H.B. Samaja Road, Basavanagudi,
                   Bangalore – 560004
                 </p>
                 <p>
-                  <strong className="text-white font-medium">USA Office:</strong> Taarruni,
+                  <strong className="text-[#1F2421] font-medium">USA Office:</strong> Taarruni,
                   C/o. Izen Ai Inc, 4556 Fernandez Street, Union City, CA 94587, USA
                 </p>
                 <p className="tabular-nums">
-                  <strong className="text-white font-medium">Phone:</strong>{' '}
-                  <a href="tel:+918026561646" className="hover:text-[#7FD4B0] transition-colors">
+                  <strong className="text-[#1F2421] font-medium">Phone:</strong>{' '}
+                  <a href="tel:+918026561646" className="hover:text-[#2E6F56] transition-colors">
                     +91 80 26561646
                   </a>
                   ,{' '}
-                  <a href="tel:+919880477344" className="hover:text-[#7FD4B0] transition-colors">
+                  <a href="tel:+919880477344" className="hover:text-[#2E6F56] transition-colors">
                     +91 98804 77344
                   </a>
                 </p>
                 <p>
-                  <strong className="text-white font-medium">Email:</strong>{' '}
+                  <strong className="text-[#1F2421] font-medium">Email:</strong>{' '}
                   <a
                     href="mailto:info@taarruni.com"
-                    className="text-white hover:text-[#7FD4B0] transition-colors underline underline-offset-4"
+                    className="text-[#1F2421] hover:text-[#2E6F56] transition-colors underline underline-offset-4"
                   >
                     info@taarruni.com
                   </a>
@@ -245,7 +245,7 @@ export default function Footer({ showLeadBanner = true }: FooterProps) {
             </div>
           </div>
 
-          <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/55">
+          <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#4A504D]">
             <p>Copyright © 2026 Taarruni Design Solutions. All rights reserved.</p>
             <p>Bangalore · Kolkata · California</p>
           </div>
