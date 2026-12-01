@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
   assetPath,
@@ -17,6 +17,12 @@ import { StaggeredRollingLabel } from '../components/RollingText';
 
 const EASE_HERO = [0.16, 1, 0.3, 1] as const;
 
+const TESTIMONIAL_SLIDE_VARIANTS = {
+  enter: (dir: number) => ({ opacity: 0, x: dir > 0 ? 56 : -56 }),
+  center: { opacity: 1, x: 0 },
+  exit: (dir: number) => ({ opacity: 0, x: dir > 0 ? -56 : 56 }),
+};
+
 export default function HomePage() {
   const { navigate } = useRouter();
   const [activeIdx, setActiveIdx] = useState(0);
@@ -26,7 +32,9 @@ export default function HomePage() {
   const [studioImgErr, setStudioImgErr] = useState(false);
   const [failedPortfolioImgs, setFailedPortfolioImgs] = useState<Record<string, boolean>>({});
   const [failedLogos, setFailedLogos] = useState<Record<string, boolean>>({});
-  const [testimonialIdx, setTestimonialIdx] = useState(0);
+  const [[testimonialIdx, testimonialDir], setTestimonialSlide] = useState<[number, number]>([
+    0, 1,
+  ]);
   const [expandedQuotes, setExpandedQuotes] = useState<Record<string, boolean>>({});
   const pauseTimerRef = useRef<number | null>(null);
 
@@ -77,10 +85,32 @@ export default function HomePage() {
   const marqueeBrands = CLIENT_ROSTER.slice(0, 18);
   const featuredClients = CLIENT_ROSTER.slice(0, 22);
   const featuredPortfolioPreview = FEATURED_PORTFOLIO.slice(0, 3);
-  const visibleTestimonials = [
-    TESTIMONIALS[testimonialIdx],
-    TESTIMONIALS[(testimonialIdx + 1) % TESTIMONIALS.length],
-  ];
+  const activeTestimonial = TESTIMONIALS[testimonialIdx];
+  const isCurrentTestimonialExpanded = !!expandedQuotes[activeTestimonial.name];
+  const isActiveTestimonialLong = activeTestimonial.quote.length > 260;
+  const activeDisplayQuote =
+    isActiveTestimonialLong && !isCurrentTestimonialExpanded
+      ? `${activeTestimonial.quote.slice(0, 250).trim()}...`
+      : activeTestimonial.quote;
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || isCurrentTestimonialExpanded) {
+      return;
+    }
+
+    const timerId = window.setInterval(() => {
+      setTestimonialSlide(([prev]) => [(prev + 1) % TESTIMONIALS.length, 1]);
+    }, 5000);
+
+    return () => window.clearInterval(timerId);
+  }, [testimonialIdx, isCurrentTestimonialExpanded]);
+
+  const goToTestimonial = (nextIndex: number, dir: number) => {
+    const normalized =
+      ((nextIndex % TESTIMONIALS.length) + TESTIMONIALS.length) % TESTIMONIALS.length;
+    setTestimonialSlide([normalized, dir]);
+  };
 
   return (
     <>
@@ -750,8 +780,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. Client Speak Carousel */}
-      <section className="bg-[#F2F4F2] py-20 md:py-28 border-t border-[#1F2421]/8">
+      {/* 8. Client Speak Single-Slide Auto Carousel (5s interval) */}
+      <section
+        aria-roledescription="carousel"
+        aria-label="Client testimonials"
+        className="bg-[#F2F4F2] py-20 md:py-28 border-t border-[#1F2421]/8"
+      >
         <div className="w-full max-w-[1920px] mx-auto px-5 sm:px-8 md:px-10 xl:px-[100px]">
           <RevealOnScroll>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-14">
@@ -774,22 +808,16 @@ export default function HomePage() {
                 </span>
                 <button
                   type="button"
-                  onClick={() =>
-                    setTestimonialIdx((prev) =>
-                      prev === 0 ? TESTIMONIALS.length - 1 : prev - 1
-                    )
-                  }
-                  aria-label="Previous testimonials"
+                  onClick={() => goToTestimonial(testimonialIdx - 1, -1)}
+                  aria-label="Previous testimonial"
                   className="w-12 h-12 rounded-full border border-[#1F2421]/18 bg-white flex items-center justify-center text-[#1F2421] hover:bg-[#2E6F56] hover:border-[#2E6F56] hover:text-white transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
-                    setTestimonialIdx((prev) => (prev + 1) % TESTIMONIALS.length)
-                  }
-                  aria-label="Next testimonials"
+                  onClick={() => goToTestimonial(testimonialIdx + 1, 1)}
+                  aria-label="Next testimonial"
                   className="w-12 h-12 rounded-full border border-[#1F2421]/18 bg-white flex items-center justify-center text-[#1F2421] hover:bg-[#2E6F56] hover:border-[#2E6F56] hover:text-white transition-colors cursor-pointer"
                 >
                   <ArrowRight className="w-4 h-4" />
@@ -798,50 +826,70 @@ export default function HomePage() {
             </div>
           </RevealOnScroll>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {visibleTestimonials.map((item) => {
-              const isLong = item.quote.length > 260;
-              const isExpanded = !!expandedQuotes[item.name];
-              const displayQuote =
-                isLong && !isExpanded ? `${item.quote.slice(0, 250).trim()}...` : item.quote;
+          <div className="overflow-hidden">
+            <AnimatePresence mode="wait" initial={false} custom={testimonialDir}>
+              <motion.blockquote
+                key={activeTestimonial.name}
+                custom={testimonialDir}
+                variants={TESTIMONIAL_SLIDE_VARIANTS}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.36, ease: EASE_HERO }}
+                className="abox-testimonial-card w-full p-8 md:p-12 lg:p-14 min-h-[320px] flex flex-col justify-between shadow-2xs"
+              >
+                <div className="pr-8 max-w-4xl">
+                  <p className="text-lg md:text-[22px] leading-[1.6] font-normal">
+                    “{activeDisplayQuote}”
+                  </p>
+                  {isActiveTestimonialLong && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedQuotes((prev) => ({
+                          ...prev,
+                          [activeTestimonial.name]: !prev[activeTestimonial.name],
+                        }))
+                      }
+                      className="mt-4 text-sm font-semibold text-[#2E6F56] hover:underline cursor-pointer bg-transparent border-0 p-0"
+                    >
+                      {isCurrentTestimonialExpanded ? 'Read less' : 'Read full review'}
+                    </button>
+                  )}
+                </div>
 
+                <div className="mt-8">
+                  <div className="abox-testimonial-line w-48 h-px bg-[#1F2421]/12 mb-6" />
+                  <footer className="flex flex-col gap-1">
+                    <cite className="not-italic font-display text-lg font-bold tracking-wider uppercase">
+                      {activeTestimonial.name}
+                    </cite>
+                    <span className="abox-testimonial-muted text-base text-[#5A605D]">
+                      {activeTestimonial.designation}
+                    </span>
+                  </footer>
+                </div>
+              </motion.blockquote>
+            </AnimatePresence>
+          </div>
+
+          <div className="mt-8 flex items-center justify-center gap-2" role="tablist" aria-label="Select testimonial">
+            {TESTIMONIALS.map((item, idx) => {
+              const isCurrent = idx === testimonialIdx;
               return (
-                <blockquote
+                <button
                   key={item.name}
-                  className="abox-testimonial-card p-8 md:p-12 min-h-[360px] flex flex-col justify-between shadow-2xs"
-                >
-                  <div className="pr-8">
-                    <p className="text-lg md:text-[20px] leading-[1.6] font-normal">
-                      “{displayQuote}”
-                    </p>
-                    {isLong && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setExpandedQuotes((prev) => ({
-                            ...prev,
-                            [item.name]: !prev[item.name],
-                          }))
-                        }
-                        className="mt-3 text-sm font-semibold text-[#2E6F56] hover:underline cursor-pointer bg-transparent border-0 p-0"
-                      >
-                        {isExpanded ? 'Read less' : 'Read full review'}
-                      </button>
-                    )}
-                  </div>
-
-                  <div className="mt-8">
-                    <div className="abox-testimonial-line w-48 h-px bg-[#1F2421]/12 mb-6" />
-                    <footer className="flex flex-col gap-1">
-                      <cite className="not-italic font-display text-lg font-bold tracking-wider uppercase">
-                        {item.name}
-                      </cite>
-                      <span className="abox-testimonial-muted text-base text-[#5A605D]">
-                        {item.designation}
-                      </span>
-                    </footer>
-                  </div>
-                </blockquote>
+                  type="button"
+                  role="tab"
+                  aria-selected={isCurrent}
+                  aria-label={`Show testimonial ${idx + 1} by ${item.name}`}
+                  onClick={() => goToTestimonial(idx, idx >= testimonialIdx ? 1 : -1)}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    isCurrent
+                      ? 'w-8 bg-[#2E6F56]'
+                      : 'w-2 bg-[#1F2421]/20 hover:bg-[#1F2421]/45'
+                  }`}
+                />
               );
             })}
           </div>
