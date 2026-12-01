@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
@@ -11,11 +11,66 @@ import {
   TESTIMONIALS,
 } from '../data/taarruniData';
 import { Link, useRouter } from '../router';
+import Hero3DStage, { type HeroThemeConfig } from '../components/Hero3DStage';
 import ParticleCanvas from '../components/ParticleCanvas';
 import RevealOnScroll from '../components/RevealOnScroll';
 import { StaggeredRollingLabel } from '../components/RollingText';
 
 const EASE_HERO = [0.16, 1, 0.3, 1] as const;
+
+const HERO_THEMES: readonly (HeroThemeConfig & { bgGradient: string })[] = [
+  {
+    id: 'marketing',
+    title: HERO_SPECIALTIES[0],
+    bgGradient: 'linear-gradient(155deg, #EAF6F0 0%, #F7FCF9 52%, #FAF9F6 100%)',
+    accentHex: '#2E6F56',
+    accentHoverHex: '#235743',
+    caretHex: '#C84B3B',
+    tintSoft: 'rgba(235, 243, 239, 0.72)',
+    glowPrimary: 'rgba(46, 111, 86, 0.24)',
+    glowSecondary: 'rgba(200, 75, 59, 0.14)',
+    ringHex: 'rgba(46, 111, 86, 0.35)',
+    badgeLabel: 'Digital & Print Growth',
+    badgeSub: 'SEO · SEM · Campaigns',
+    metricValue: '360°',
+    metricLabel: 'Online & Offline Reach',
+    particleColors: ['rgba(46,111,86,0.34)', 'rgba(200,75,59,0.22)', 'rgba(31,36,33,0.16)'],
+  },
+  {
+    id: 'it-solutions',
+    title: HERO_SPECIALTIES[1],
+    bgGradient: 'linear-gradient(155deg, #EBF2FA 0%, #F5F9FE 52%, #FAF9F6 100%)',
+    accentHex: '#234E70',
+    accentHoverHex: '#1A3B56',
+    caretHex: '#2E6F56',
+    tintSoft: 'rgba(235, 242, 250, 0.78)',
+    glowPrimary: 'rgba(35, 78, 112, 0.22)',
+    glowSecondary: 'rgba(46, 111, 86, 0.14)',
+    ringHex: 'rgba(35, 78, 112, 0.36)',
+    badgeLabel: 'Web & Enterprise Tech',
+    badgeSub: 'CMS · E-Commerce · Apps',
+    metricValue: '50+',
+    metricLabel: 'Man Years Engineering',
+    particleColors: ['rgba(35,78,112,0.34)', 'rgba(46,111,86,0.22)', 'rgba(31,36,33,0.16)'],
+  },
+  {
+    id: 'all-india-branding',
+    title: HERO_SPECIALTIES[2],
+    bgGradient: 'linear-gradient(155deg, #FCEEEB 0%, #FFF7F5 52%, #FAF9F6 100%)',
+    accentHex: '#C84B3B',
+    accentHoverHex: '#A73B2D',
+    caretHex: '#2E6F56',
+    tintSoft: 'rgba(251, 238, 236, 0.78)',
+    glowPrimary: 'rgba(200, 75, 59, 0.22)',
+    glowSecondary: 'rgba(214, 134, 72, 0.16)',
+    ringHex: 'rgba(200, 75, 59, 0.36)',
+    badgeLabel: 'Pan-India Execution',
+    badgeSub: 'Signage · Hoardings · Facade',
+    metricValue: '100+',
+    metricLabel: 'Turnkey India Rollouts',
+    particleColors: ['rgba(200,75,59,0.34)', 'rgba(46,111,86,0.20)', 'rgba(31,36,33,0.16)'],
+  },
+];
 
 const TESTIMONIAL_SLIDE_VARIANTS = {
   enter: (dir: number) => ({ opacity: 0, x: dir > 0 ? 56 : -56 }),
@@ -29,6 +84,7 @@ export default function HomePage() {
   const [typedText, setTypedText] = useState<string>(HERO_SPECIALTIES[0]);
   const [isDeleting, setIsDeleting] = useState(false);
   const [isPausedByUser, setIsPausedByUser] = useState(false);
+  const [heroPointer, setHeroPointer] = useState({ x: 0, y: 0 });
   const [studioImgErr, setStudioImgErr] = useState(false);
   const [failedPortfolioImgs, setFailedPortfolioImgs] = useState<Record<string, boolean>>({});
   const [failedLogos, setFailedLogos] = useState<Record<string, boolean>>({});
@@ -112,42 +168,55 @@ export default function HomePage() {
     setTestimonialSlide([normalized, dir]);
   };
 
+  const activeHeroTheme = HERO_THEMES[activeIdx] ?? HERO_THEMES[0];
+
+  const handleHeroPointerMove = (e: PointerEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    setHeroPointer({
+      x: Math.max(-1, Math.min(1, nx)),
+      y: Math.max(-1, Math.min(1, ny)),
+    });
+  };
+
   return (
     <>
-      {/* 1. Light Minimalist Hero with Ambient Pastel Glows + Particle Network + Typewriter */}
-      <section className="relative bg-gradient-to-b from-white via-white to-[#FAF9F6]/60 pt-12 md:pt-16 xl:pt-24 pb-14 md:pb-20 xl:pb-24 overflow-hidden">
-        <ParticleCanvas />
-
-        {/* Subtle luminous light ambient glows */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-28 right-12 w-[480px] h-[480px] rounded-full bg-[#EBF3EF]/65 blur-3xl z-0"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 -left-24 w-[380px] h-[380px] rounded-full bg-[#FBEEEC]/55 blur-3xl z-0"
-        />
-
-        {/* Subtle architectural geometry motif */}
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none hidden lg:block absolute top-0 right-0 w-[680px] h-[520px] opacity-30 z-0"
-          viewBox="0 0 680 520"
-          fill="none"
-        >
-          <line x1="340" y1="0" x2="340" y2="520" stroke="#1F2421" strokeOpacity="0.12" />
-          <line x1="0" y1="320" x2="680" y2="320" stroke="#1F2421" strokeOpacity="0.12" />
-          <path
-            d="M340 60C485 60 605 168 625 320"
-            stroke="#C84B3B"
-            strokeWidth="1.5"
-            strokeOpacity="0.45"
+      {/* 1. Dynamic Light Corporate Hero with Specialty-Synced Color Shifts + 3D Interactive Stage */}
+      <section
+        onPointerMove={handleHeroPointerMove}
+        onPointerLeave={() => setHeroPointer({ x: 0, y: 0 })}
+        className="relative bg-white pt-12 md:pt-16 xl:pt-24 pb-14 md:pb-20 xl:pb-24 overflow-hidden"
+      >
+        {/* Smooth crossfading light corporate background wash per specialty */}
+        {HERO_THEMES.map((theme, idx) => (
+          <div
+            key={theme.id}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 transition-opacity duration-700 ease-out z-0"
+            style={{
+              background: theme.bgGradient,
+              opacity: activeIdx === idx ? 1 : 0,
+            }}
           />
-          <circle cx="560" cy="145" r="36" stroke="#2E6F56" strokeWidth="1.5" strokeOpacity="0.45" />
-          <rect x="492" y="88" width="22" height="22" stroke="#2E6F56" strokeWidth="1.5" strokeOpacity="0.45" />
-        </svg>
+        ))}
 
-        <div className="w-full max-w-[1920px] mx-auto px-5 sm:px-8 md:px-10 xl:px-[100px] relative z-10 flex flex-col justify-between gap-10 md:gap-14 xl:gap-16">
+        <ParticleCanvas palette={activeHeroTheme.particleColors} />
+
+        {/* Dynamic luminous light ambient glows */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-28 right-12 w-[500px] h-[500px] rounded-full blur-3xl z-0 transition-colors duration-700"
+          style={{ backgroundColor: activeHeroTheme.glowPrimary }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 -left-24 w-[400px] h-[400px] rounded-full blur-3xl z-0 transition-colors duration-700"
+          style={{ backgroundColor: activeHeroTheme.glowSecondary }}
+        />
+
+        <div className="w-full max-w-[1920px] mx-auto px-5 sm:px-8 md:px-10 xl:px-[100px] relative z-10 flex flex-col justify-between gap-10 md:gap-12 xl:gap-14">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -156,15 +225,24 @@ export default function HomePage() {
           >
             {HERO_SPECIALTIES.map((specialty, idx) => {
               const isActive = idx === activeIdx;
+              const pillTheme = HERO_THEMES[idx];
               return (
                 <button
                   key={specialty}
                   type="button"
                   onClick={() => handleSelectTab(idx)}
-                  className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer border ${
+                  style={
                     isActive
-                      ? 'bg-[#2E6F56] text-white border-[#2E6F56] shadow-xs'
-                      : 'bg-white/95 text-[#5A605D] border-[#1F2421]/15 hover:border-[#2E6F56]/50 hover:text-[#1F2421]'
+                      ? {
+                          backgroundColor: pillTheme.accentHex,
+                          borderColor: pillTheme.accentHex,
+                        }
+                      : undefined
+                  }
+                  className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer border ${
+                    isActive
+                      ? 'text-white shadow-xs'
+                      : 'bg-white/95 text-[#5A605D] border-[#1F2421]/15 hover:border-[#1F2421]/35 hover:text-[#1F2421]'
                   }`}
                 >
                   0{idx + 1}. {specialty}
@@ -173,45 +251,60 @@ export default function HomePage() {
             })}
           </motion.div>
 
-          <div className="flex flex-col gap-6 lg:gap-8 items-start max-w-[1260px]">
-            <h1
-              className="font-display font-medium text-[#1F2421] tracking-[-0.03em] leading-[1.08] text-balance"
-              style={{ fontSize: 'clamp(2.4rem, 6vw, 6.8rem)' }}
-            >
-              <span className="block overflow-hidden">
-                <motion.span
-                  initial={{ y: '100%' }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.72, ease: EASE_HERO, delay: 0.08 }}
-                  className="block min-h-[1.14em] text-[#2E6F56]"
-                >
-                  <span>{typedText || '\u00A0'}</span>
-                  <span className="typed-caret" aria-hidden="true" />
-                </motion.span>
-              </span>
-
-              <span className="block overflow-hidden">
-                <motion.span
-                  initial={{ y: '100%' }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.72, ease: EASE_HERO, delay: 0.2 }}
-                  className="block"
-                >
-                  is what we are known for.
-                </motion.span>
-              </span>
-            </h1>
-
-            <div className="overflow-hidden max-w-[880px]">
-              <motion.p
-                initial={{ y: '100%', opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.72, ease: EASE_HERO, delay: 0.34 }}
-                className="text-[clamp(1rem,1.45vw,1.5rem)] leading-[1.55] text-[#5A605D] text-balance"
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8">
+            <div className="lg:col-span-7 xl:col-span-8 flex flex-col gap-6 lg:gap-8 items-start">
+              <h1
+                className="font-display font-medium text-[#1F2421] tracking-[-0.03em] leading-[1.08] text-balance"
+                style={{ fontSize: 'clamp(2.25rem, 4.8vw, 5.6rem)' }}
               >
-                Taarruni Design Solutions (TDS) — A leading Digital Marketing, IT Solutions, and All
-                India Branding company, incorporated in 2005 at Bangalore, India.
-              </motion.p>
+                <span className="block overflow-hidden">
+                  <motion.span
+                    initial={{ y: '100%' }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.72, ease: EASE_HERO, delay: 0.08 }}
+                    className="block min-h-[1.14em] transition-colors duration-500"
+                    style={{ color: activeHeroTheme.accentHex }}
+                  >
+                    <span>{typedText || '\u00A0'}</span>
+                    <span
+                      className="typed-caret transition-colors duration-500"
+                      style={{ backgroundColor: activeHeroTheme.caretHex }}
+                      aria-hidden="true"
+                    />
+                  </motion.span>
+                </span>
+
+                <span className="block overflow-hidden">
+                  <motion.span
+                    initial={{ y: '100%' }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.72, ease: EASE_HERO, delay: 0.2 }}
+                    className="block"
+                  >
+                    is what we are known for.
+                  </motion.span>
+                </span>
+              </h1>
+
+              <div className="overflow-hidden max-w-[780px]">
+                <motion.p
+                  initial={{ y: '100%', opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.72, ease: EASE_HERO, delay: 0.34 }}
+                  className="text-[clamp(1rem,1.4vw,1.42rem)] leading-[1.55] text-[#5A605D] text-balance"
+                >
+                  Taarruni Design Solutions (TDS) — A leading Digital Marketing, IT Solutions, and All
+                  India Branding company, incorporated in 2005 at Bangalore, India.
+                </motion.p>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 xl:col-span-4 flex items-center justify-center">
+              <Hero3DStage
+                activeIdx={activeIdx}
+                theme={activeHeroTheme}
+                pointerOffset={heroPointer}
+              />
             </div>
           </div>
 
@@ -225,7 +318,8 @@ export default function HomePage() {
               <Link
                 to="/services"
                 aria-label="Explore Services"
-                className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#2E6F56] text-white text-sm xl:text-base font-medium tracking-wide hover:bg-[#235743] transition-colors duration-200 whitespace-nowrap shrink-0 shadow-xs"
+                style={{ backgroundColor: activeHeroTheme.accentHex }}
+                className="group inline-flex items-center gap-3 px-8 py-4 rounded-full text-white text-sm xl:text-base font-medium tracking-wide transition-colors duration-500 hover:opacity-90 whitespace-nowrap shrink-0 shadow-xs"
               >
                 <StaggeredRollingLabel text="Explore Services" revealColor="#ffffff" />
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -233,7 +327,7 @@ export default function HomePage() {
 
               <Link
                 to="/portfolio"
-                className="inline-flex items-center gap-3 px-7 py-3.5 rounded-full border border-[#1F2421]/18 bg-white text-sm xl:text-base font-medium tracking-wide text-[#1F2421] hover:border-[#C84B3B] hover:text-[#C84B3B] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-3 px-7 py-3.5 rounded-full border border-[#1F2421]/18 bg-white/95 text-sm xl:text-base font-medium tracking-wide text-[#1F2421] hover:border-[#C84B3B] hover:text-[#C84B3B] transition-colors whitespace-nowrap shrink-0"
               >
                 <span className="w-6 h-6 rounded-full bg-[#FAF9F6] border border-[#1F2421]/10 flex items-center justify-center">
                   <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
@@ -244,21 +338,27 @@ export default function HomePage() {
 
             <Link
               to="/contact"
-              className="group relative bg-white/95 backdrop-blur-sm text-[#1F2421] border border-[#1F2421]/12 hover:border-[#2E6F56]/45 px-7 py-6 rounded-2xl sm:min-w-[320px] text-left hover:bg-[#EBF3EF]/55 transition-all duration-300 shrink-0 shadow-xs"
+              className="group relative bg-white/95 backdrop-blur-sm text-[#1F2421] border border-[#1F2421]/12 hover:border-[#2E6F56]/45 px-7 py-6 rounded-2xl sm:min-w-[320px] text-left hover:bg-white transition-all duration-300 shrink-0 shadow-xs"
             >
               <span className="block text-xs uppercase tracking-widest text-[#5A605D] mb-2">
                 Share your contact detail
               </span>
               <span className="flex items-center justify-between gap-4 font-display text-2xl font-medium text-[#1F2421]">
                 <span>Quick Contact</span>
-                <span className="w-9 h-9 rounded-full bg-[#C84B3B] flex items-center justify-center text-white transition-transform duration-200 group-hover:scale-105">
+                <span
+                  className="w-9 h-9 rounded-full flex items-center justify-center text-white transition-all duration-500 group-hover:scale-105"
+                  style={{ backgroundColor: activeHeroTheme.caretHex }}
+                >
                   <ArrowUpRight
                     className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
                   />
                 </span>
               </span>
-              <span className="block h-[2px] w-14 bg-[#2E6F56] mt-3 transition-all duration-300 group-hover:w-36" />
+              <span
+                className="block h-[2px] w-14 mt-3 transition-all duration-500 group-hover:w-36"
+                style={{ backgroundColor: activeHeroTheme.accentHex }}
+              />
             </Link>
           </motion.div>
         </div>

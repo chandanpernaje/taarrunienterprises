@@ -220,11 +220,50 @@
   transform: scaleX(1);
 }
 
+@keyframes hero-orbit-spin {
+  from {
+    transform: rotateZ(0deg);
+  }
+  to {
+    transform: rotateZ(360deg);
+  }
+}
+
+@keyframes hero-float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.hero-3d-orbit-cw {
+  animation: hero-orbit-spin 16s linear infinite;
+}
+
+.hero-3d-orbit-ccw {
+  animation: hero-orbit-spin 22s linear infinite reverse;
+}
+
+.hero-3d-float-a {
+  animation: hero-float-slow 5.5s ease-in-out infinite;
+}
+
+.hero-3d-float-b {
+  animation: hero-float-slow 6.4s ease-in-out 0.9s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .typed-caret {
     animation: none;
   }
-  .brand-marquee-track {
+  .brand-marquee-track,
+  .hero-3d-orbit-cw,
+  .hero-3d-orbit-ccw,
+  .hero-3d-float-a,
+  .hero-3d-float-b {
     animation: none;
   }
   .abox-service-bg,

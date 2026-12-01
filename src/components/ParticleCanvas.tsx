@@ -6,14 +6,29 @@ interface ParticleNode {
   vx: number;
   vy: number;
   radius: number;
-  color: string;
+  colorIdx: number;
 }
+
+interface ParticleCanvasProps {
+  palette?: readonly [string, string, string];
+}
+
+const DEFAULT_PALETTE: readonly [string, string, string] = [
+  'rgba(46,111,86,0.28)',
+  'rgba(200,75,59,0.22)',
+  'rgba(31,36,33,0.16)',
+];
 
 /**
  * Subtle light-mode particle constellation background inspired by taarruni.com's particles.js hero.
  */
-export default function ParticleCanvas() {
+export default function ParticleCanvas({ palette = DEFAULT_PALETTE }: ParticleCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const paletteRef = useRef<readonly [string, string, string]>(palette);
+
+  useEffect(() => {
+    paletteRef.current = palette;
+  }, [palette]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -22,7 +37,6 @@ export default function ParticleCanvas() {
     if (!ctx) return;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const palette = ['rgba(46,111,86,0.28)', 'rgba(200,75,59,0.22)', 'rgba(31,36,33,0.16)'];
 
     let width = 0;
     let height = 0;
@@ -49,12 +63,13 @@ export default function ParticleCanvas() {
         vx: (Math.random() - 0.5) * 0.55,
         vy: (Math.random() - 0.5) * 0.55,
         radius: 1.8 + Math.random() * 2,
-        color: palette[i % palette.length],
+        colorIdx: i % 3,
       }));
     };
 
     const drawFrame = () => {
       ctx.clearRect(0, 0, width, height);
+      const activePalette = paletteRef.current;
 
       for (let i = 0; i < nodes.length; i++) {
         const node = nodes[i];
@@ -83,7 +98,7 @@ export default function ParticleCanvas() {
 
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
-        ctx.fillStyle = node.color;
+        ctx.fillStyle = activePalette[node.colorIdx];
         ctx.fill();
 
         for (let j = i + 1; j < nodes.length; j++) {
@@ -134,6 +149,26 @@ export default function ParticleCanvas() {
       window.removeEventListener('resize', setupSize);
     };
   }, []);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) return;
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+    // Redraw static reduced-motion snapshot when palette changes
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const width = canvas.width / dpr;
+    const height = canvas.height / dpr;
+    if (!width || !height) return;
+    ctx.clearRect(0, 0, width, height);
+    for (let i = 0; i < 24; i++) {
+      ctx.beginPath();
+      ctx.arc(((i * 97) % 100) * (width / 100), ((i * 53) % 100) * (height / 100), 2.4, 0, Math.PI * 2);
+      ctx.fillStyle = palette[i % 3];
+      ctx.fill();
+    }
+  }, [palette]);
 
   return (
     <canvas
