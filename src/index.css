@@ -158,13 +158,13 @@
   }
 }
 
-/* Light minimalist testimonial card with architectural corner notch */
+/* Corporate forest-green testimonial card with charcoal architectural corner notch */
 .abox-testimonial-card {
   position: relative;
-  background-color: #ffffff;
-  color: #1f2421;
+  background-color: #235341;
+  color: #ffffff;
   border-radius: 18px;
-  border: 1px solid rgba(31, 36, 33, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   transition: background-color 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94),
     border-color 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94),
     transform 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94),
@@ -178,25 +178,25 @@
   right: 0;
   width: 44px;
   height: 44px;
-  background-color: #f2f4f2;
+  background-color: #1d2426;
   border-bottom-left-radius: 14px;
   z-index: 1;
   transition: background-color 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .abox-testimonial-card:hover {
-  background-color: #ebf3ef;
-  border-color: rgba(46, 111, 86, 0.28);
+  background-color: #28604b;
+  border-color: rgba(200, 75, 59, 0.6);
   transform: translateY(-4px);
-  box-shadow: 0 18px 38px -18px rgba(31, 36, 33, 0.14);
+  box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.45);
 }
 
 .abox-testimonial-card:hover .abox-testimonial-muted {
-  color: #2e6f56;
+  color: #edf4f1;
 }
 
 .abox-testimonial-card:hover .abox-testimonial-line {
-  background-color: rgba(46, 111, 86, 0.25);
+  background-color: #e06352;
 }
 
 /* Editorial underline link hover */
