@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowUpRight, CheckCircle2, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { CONTACT_SERVICE_OPTIONS, OFFICES } from '../data/taarruniData';
+import { ALL_INDIA_BRANDING_URL, CONTACT_SERVICE_OPTIONS, OFFICES } from '../data/taarruniData';
 import { useRouter } from '../router';
 import PageBanner from '../components/PageBanner';
 import RevealOnScroll from '../components/RevealOnScroll';
@@ -62,7 +62,7 @@ export default function ContactPage() {
         eyebrow="Contact & Request Quote"
         title="Let’s build something"
         accentWord="measurable together."
-        subtitle="Share your contact detail for Web Development, Digital Marketing, All India Branding, or Turnkey Architectural & Civil solutions."
+        subtitle="Share your contact detail for Website Designing, Digital Marketing, SEO / SEM, Web Applications, CMS, E-Commerce, or Custom Software."
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Contact Us' }]}
       />
 
@@ -117,6 +117,19 @@ export default function ContactPage() {
                         </div>
                       </div>
                     ))}
+                  </div>
+
+                  <div className="pt-4 border-t border-[#1F2421]/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5A605D]">
+                    <span>Need pan-India signage or offline branding?</span>
+                    <a
+                      href={ALL_INDIA_BRANDING_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-semibold text-[#C84B3B] hover:underline"
+                    >
+                      allindiabranding.com
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
                   </div>
                 </div>
               </RevealOnScroll>

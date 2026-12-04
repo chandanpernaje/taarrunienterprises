@@ -21,7 +21,7 @@ export default function PrivacyPage() {
             </p>
             <p>
               We do not sell, rent, or distribute client contact records to third parties. Project
-              briefs, architectural drawings, and brand assets shared during consultation are held
+              briefs, technical specifications, and brand assets shared during consultation are held
               in confidence.
             </p>
             <p>

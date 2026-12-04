@@ -2,27 +2,24 @@ import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, ExternalLink, Search, X } from 'lucide-react';
 import {
+  ALL_INDIA_BRANDING_URL,
   FEATURED_PORTFOLIO,
   FULL_PORTFOLIO_DIRECTORY,
+  HISTORICAL_PRINT_ARCHIVE,
+  type FeaturedPortfolioCategory,
   type PortfolioItem,
 } from '../data/taarruniData';
 import { Link, useRouter } from '../router';
 import PageBanner from '../components/PageBanner';
 import RevealOnScroll from '../components/RevealOnScroll';
 
-type FilterCategory =
-  | 'Show All'
-  | 'Web Design'
-  | 'Print Media'
-  | 'Branding'
-  | 'Interior Designing';
+type FilterCategory = 'Show All' | FeaturedPortfolioCategory;
 
 const FILTER_TABS: FilterCategory[] = [
   'Show All',
-  'Web Design',
-  'Print Media',
-  'Branding',
-  'Interior Designing',
+  'Website Designing',
+  'SEO / Digital Marketing',
+  'Application Development',
 ];
 
 export default function PortfolioPage() {
@@ -79,7 +76,7 @@ export default function PortfolioPage() {
         eyebrow="Our Portfolio"
         title="We let our work"
         accentWord="speak for itself."
-        subtitle="Explore featured web engineering, digital marketing, print media, pan-India signage, and turnkey interior projects delivered since 2005."
+        subtitle="Explore featured Website Designing, SEO / Digital Marketing, and Application Development work delivered since 2005."
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Portfolio' }]}
         rightSlot={
           <Link
@@ -269,6 +266,41 @@ export default function PortfolioPage() {
               </p>
             )}
           </div>
+
+          {activeFilter === 'Show All' && !directoryQuery.trim() && (
+            <div className="mt-14 pt-10 border-t border-[#1F2421]/10">
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-[#5A605D] mb-1">
+                    Historical Collateral
+                  </p>
+                  <h3 className="font-display text-xl font-medium text-[#1F2421]">
+                    Selected Print Media Archive
+                  </h3>
+                </div>
+                <a
+                  href={ALL_INDIA_BRANDING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C84B3B] hover:underline"
+                >
+                  Dedicated Branding Website: allindiabranding.com
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                {HISTORICAL_PRINT_ARCHIVE.map((entry) => (
+                  <div
+                    key={entry.name}
+                    className="p-4 rounded-xl border border-[#1F2421]/10 bg-[#FAF9F6]"
+                  >
+                    <p className="text-sm font-medium text-[#1F2421]">{entry.name}</p>
+                    <p className="text-xs text-[#5A605D] mt-0.5">{entry.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

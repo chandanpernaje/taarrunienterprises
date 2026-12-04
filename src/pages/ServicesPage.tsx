@@ -1,5 +1,5 @@
 import { ArrowUpRight, Check } from 'lucide-react';
-import { SERVICE_PILLARS } from '../data/taarruniData';
+import { ALL_INDIA_BRANDING_URL, SERVICE_PILLARS } from '../data/taarruniData';
 import { Link, useRouter } from '../router';
 import PageBanner from '../components/PageBanner';
 import RevealOnScroll from '../components/RevealOnScroll';
@@ -9,10 +9,8 @@ interface ServicesPageProps {
 }
 
 const QUOTE_SERVICE_MAP: Record<string, string> = {
-  marketing: 'Digital Marketing / SEO',
-  'it-solutions': 'IT Solutions / CMS / E-Commerce',
-  'all-india-branding': 'All India Branding',
-  'architectural-civil': 'Architectural & Civil',
+  marketing: 'Digital Marketing & SEO / SEM',
+  'it-solutions': 'Web Application & Application Development',
 };
 
 export default function ServicesPage({ pillarId }: ServicesPageProps) {
@@ -20,12 +18,12 @@ export default function ServicesPage({ pillarId }: ServicesPageProps) {
   const activeSubParam = location.search.get('sub') || '';
 
   const activePillar = pillarId
-    ? SERVICE_PILLARS.find((p) => p.id === pillarId) ?? SERVICE_PILLARS[0]
+    ? SERVICE_PILLARS.find((p) => p.id === pillarId) ?? null
     : null;
 
   if (activePillar) {
-    const quoteService = QUOTE_SERVICE_MAP[activePillar.id] ?? 'Web Development';
-    const accentHex = activePillar.accent === 'green' ? '#2E6F56' : '#C84B3B';
+    const quoteService = QUOTE_SERVICE_MAP[activePillar.id] ?? 'Website Designing';
+    const accentHex = activePillar.id === 'marketing' ? '#2E6F56' : '#234E70';
 
     return (
       <div className="bg-white">
@@ -91,7 +89,7 @@ export default function ServicesPage({ pillarId }: ServicesPageProps) {
               ))}
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
               {activePillar.subServices.map((sub, idx) => {
                 const isHighlighted = activeSubParam === sub.title;
                 return (
@@ -163,9 +161,9 @@ export default function ServicesPage({ pillarId }: ServicesPageProps) {
     <div className="bg-white">
       <PageBanner
         eyebrow="Our Services"
-        title="360° measurable IT,"
-        accentWord="marketing & branding."
-        subtitle="Explore our four integrated service divisions—spanning digital growth, custom software engineering, pan-India signage, and turnkey architectural interiors."
+        title="Marketing Solutions &"
+        accentWord="IT Solutions."
+        subtitle="Explore our two focused service divisions—Marketing Solutions and IT Solutions—designed to help businesses start strong, grow reach, and scale to enterprise level."
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Services' }]}
         rightSlot={
           <Link
@@ -180,11 +178,11 @@ export default function ServicesPage({ pillarId }: ServicesPageProps) {
 
       {/* Interactive Abox-Style Sweep Rows */}
       <section className="py-12 md:py-16">
-        <div className="border-b border-[#C84B3B]/35">
+        <div className="border-b border-[#234E70]/35">
           {SERVICE_PILLARS.map((pillar) => {
             const isGreen = pillar.accent === 'green';
-            const borderColor = isGreen ? 'border-t-[#2E6F56]/45' : 'border-t-[#C84B3B]/45';
-            const bgSweepColor = isGreen ? 'bg-[#2E6F56]' : 'bg-[#C84B3B]';
+            const borderColor = isGreen ? 'border-t-[#2E6F56]/45' : 'border-t-[#234E70]/45';
+            const bgSweepColor = isGreen ? 'bg-[#2E6F56]' : 'bg-[#234E70]';
 
             return (
               <div
@@ -285,7 +283,7 @@ export default function ServicesPage({ pillarId }: ServicesPageProps) {
                     </Link>
                     <Link
                       to={`/contact?service=${encodeURIComponent(
-                        QUOTE_SERVICE_MAP[pillar.id] ?? 'Web Development'
+                        QUOTE_SERVICE_MAP[pillar.id] ?? 'Website Designing'
                       )}`}
                       className="px-5 py-2.5 rounded-full bg-[#FAF9F6] hover:bg-[#2E6F56] hover:text-white text-xs font-semibold text-[#1F2421] transition-colors"
                     >
@@ -295,6 +293,21 @@ export default function ServicesPage({ pillarId }: ServicesPageProps) {
                 </div>
               </RevealOnScroll>
             ))}
+          </div>
+
+          <div className="mt-10 rounded-2xl bg-white border border-[#1F2421]/10 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-sm text-[#5A605D]">
+              Looking for pan-India signage, hoardings, or dedicated Branding Solutions?
+            </p>
+            <a
+              href={ALL_INDIA_BRANDING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C84B3B] hover:underline whitespace-nowrap"
+            >
+              Visit All India Branding (allindiabranding.com)
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </section>

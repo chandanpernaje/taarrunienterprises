@@ -36,14 +36,26 @@ export interface MegaMenuColumn {
   }[];
 }
 
+export type FeaturedPortfolioCategory =
+  | 'Website Designing'
+  | 'SEO / Digital Marketing'
+  | 'Application Development';
+
 export interface PortfolioItem {
   id: string;
   title: string;
-  category: 'Web Design' | 'Print Media' | 'Branding' | 'Interior Designing';
+  category: FeaturedPortfolioCategory;
   subtitle: string;
   description: string;
   image: string;
   isWide?: boolean;
+}
+
+export interface GrowthStage {
+  step: string;
+  stageTitle: string;
+  summary: string;
+  focusAreas: string[];
 }
 
 export interface ClientBrand {
@@ -85,21 +97,53 @@ export interface BlogArticle {
   highlights: string[];
 }
 
+export const ALL_INDIA_BRANDING_URL = 'https://allindiabranding.com/';
+
 export const HERO_SPECIALTIES = [
   'Marketing Solutions',
   'IT Solutions',
-  'All India Branding',
 ] as const;
+
+export const GROWTH_STORY_STAGES: GrowthStage[] = [
+  {
+    step: '01',
+    stageTitle: 'Start Your Business',
+    summary: 'Establish your business with the right digital foundation.',
+    focusAreas: ['Website Designing', 'CMS Foundation', 'Brand Collateral'],
+  },
+  {
+    step: '02',
+    stageTitle: 'Grow Your Business',
+    summary: 'Expand your reach through marketing and IT solutions.',
+    focusAreas: ['SEO & SEM', 'Digital & Social Marketing', 'E-Commerce'],
+  },
+  {
+    step: '03',
+    stageTitle: 'Enterprise Level',
+    summary: 'Build, scale and strengthen your business for long-term growth.',
+    focusAreas: ['Web Applications', 'Application Development', 'Custom Software'],
+  },
+];
 
 export const MEGA_MENU_COLUMNS: MegaMenuColumn[] = [
   {
-    title: 'Marketing Services',
-    accentColor: '#1E6B52',
+    title: 'Marketing Solutions',
+    accentColor: '#2E6F56',
     links: [
       {
-        label: 'Digital / Online Marketing',
+        label: 'Website Designing',
         pillarId: 'marketing',
-        subTitle: 'Digital / Online Marketing & SEO / SEM',
+        subTitle: 'Digital Marketing & Website Designing',
+      },
+      {
+        label: 'SEO / SEM',
+        pillarId: 'marketing',
+        subTitle: 'Search Engine Optimization (SEO) & SEM',
+      },
+      {
+        label: 'Digital Marketing',
+        pillarId: 'marketing',
+        subTitle: 'Digital Marketing & Website Designing',
       },
       {
         label: 'Traditional / Offline Marketing',
@@ -107,66 +151,40 @@ export const MEGA_MENU_COLUMNS: MegaMenuColumn[] = [
         subTitle: 'Traditional / Offline Marketing & Print Media',
       },
       {
-        label: 'SEO & SEM Campaigns',
-        pillarId: 'marketing',
-        subTitle: 'Digital / Online Marketing & SEO / SEM',
-      },
-      {
-        label: 'Print Media & Brochures',
+        label: 'Print Media',
         pillarId: 'marketing',
         subTitle: 'Traditional / Offline Marketing & Print Media',
       },
     ],
   },
   {
-    title: 'All India Branding',
-    accentColor: '#C4382B',
+    title: 'IT Solutions',
+    accentColor: '#234E70',
     links: [
       {
-        label: 'Internal Signage',
-        pillarId: 'all-india-branding',
-        subTitle: 'Internal & External Signage',
+        label: 'Web Application Development',
+        pillarId: 'it-solutions',
+        subTitle: 'Web Application & Application Development',
       },
       {
-        label: 'External Signage',
-        pillarId: 'all-india-branding',
-        subTitle: 'Internal & External Signage',
+        label: 'Application Development',
+        pillarId: 'it-solutions',
+        subTitle: 'Web Application & Application Development',
       },
-      {
-        label: 'Hoardings',
-        pillarId: 'all-india-branding',
-        subTitle: 'Hoardings & Outdoor Branding',
-      },
-      {
-        label: 'Outdoor Branding',
-        pillarId: 'all-india-branding',
-        subTitle: 'Hoardings & Outdoor Branding',
-      },
-    ],
-  },
-  {
-    title: 'IT & Architectural',
-    accentColor: '#1E6B52',
-    links: [
       {
         label: 'CMS Development',
         pillarId: 'it-solutions',
-        subTitle: 'CMS Website Development',
+        subTitle: 'CMS & E-Commerce Website Development',
       },
       {
         label: 'E-Commerce Development',
         pillarId: 'it-solutions',
-        subTitle: 'E-Commerce Website Development',
+        subTitle: 'CMS & E-Commerce Website Development',
       },
       {
-        label: 'Software Consulting',
+        label: 'Custom Software Development',
         pillarId: 'it-solutions',
-        subTitle: 'Software Development & Consulting',
-      },
-      {
-        label: 'Architectural & Civil',
-        pillarId: 'architectural-civil',
-        subTitle: 'Turnkey Post-Construction & Space Design',
+        subTitle: 'Custom Software Development',
       },
     ],
   },
@@ -174,30 +192,46 @@ export const MEGA_MENU_COLUMNS: MegaMenuColumn[] = [
 
 export const TAARRUNI_ABOUT = {
   headline: 'Incorporated in 2005 at Bangalore, India.',
-  lead: 'Taarruni Design Solutions (TDS) is a leading Multimedia, web solutions provider and SEM company delivering measurable 360° IT & marketing solutions.',
+  lead: 'Taarruni Design Solutions (TDS) is a Marketing Solutions and IT Solutions company helping businesses establish, grow, and scale to enterprise level.',
   paragraphs: [
-    'Incorporated way back in 2005, Taarruni presents itself as a prominent brand widely known for delivering an array of services in web designing, multimedia development services (2D/3D animation), web application development, interactive UI engineering, E-Commerce programming services, SEO (Search Engine Optimization), SEM (Search Engine Marketing), and print media.',
-    'Our team of dedicated experts has over 50 man years of experience across Web designing, Web programming, Search Engine Optimization, Search Engine Marketing, and Print Media services including logo, business card, catalogue, and brochure design and printing.',
-    'Services are provided under the aegis of experts trained from IIM Bangalore, IAMAI, and other premiere institutions. We serve international clients across the USA, UAE, Muscat, Russia, and the UK alongside Bangalore and pan-India locations.',
+    'Incorporated in 2005 at Bangalore, India, Taarruni Design Solutions delivers focused solutions across Website Designing, Digital Marketing, Search Engine Optimization (SEO), Search Engine Marketing (SEM), Social Media Marketing, and Traditional & Print Media.',
+    'Alongside our marketing practice, our specialized IT Solutions team builds scalable Web Applications, CMS Websites, E-Commerce platforms, and Custom Software tailored to businesses moving from startup launch to enterprise scale.',
+    'Guided by professionals trained from IIM Bangalore, IAMAI, and premier institutions, we partner with clients across India as well as international markets including the USA, UAE, Muscat, Russia, and the UK.',
   ],
+  approvedAchievement: {
+    value: '1,000+',
+    label: 'Websites / Web Applications Delivered Across the World',
+  },
   highlights: [
-    { value: '2005', label: 'Year Incorporated in Bangalore' },
-    { value: '50+', label: 'Man Years of Team Experience' },
-    { value: '100+', label: 'Pan-India Turnkey Projects' },
-    { value: '20,000 sq ft', label: 'In-House Wood & Metal Setup' },
+    {
+      value: '1,000+',
+      label: 'Websites / Web Applications Delivered Across the World',
+    },
+    {
+      value: '2005',
+      label: 'Year Incorporated in Bangalore, India',
+    },
+    {
+      value: '02',
+      label: 'Core Divisions: Marketing & IT Solutions',
+    },
+    {
+      value: 'Global',
+      label: 'Clients Across India, USA, UAE, UK & More',
+    },
   ],
   accordions: [
     {
       title: 'Company History',
-      body: 'Incorporated in 2005 at Bangalore, India, Taarruni Design Solutions built a strong track record across international and domestic markets. We follow strict conformity with international standards so every deliverable—from web platforms to pan-India signage—is fault-free and on schedule.',
+      body: 'Incorporated in 2005 at Bangalore, India, Taarruni Design Solutions built a strong track record delivering websites, web applications, and marketing campaigns across domestic and international markets with strict quality standards and timely execution.',
     },
     {
       title: 'Our Team & Leadership',
-      body: 'Guided by professionals trained from IIM Bangalore, IAMAI, and premier institutions, our specialists hold 50+ man years of experience serving MNCs, ad agencies, startups, and industrial brands—combining technical architecture with business clarity.',
+      body: 'Guided by professionals trained from IIM Bangalore, IAMAI, and premier institutions, our marketing strategists, designers, and software developers combine technical engineering with clear business focus.',
     },
     {
       title: 'What We Do',
-      body: 'We reject cookie-cutter templates. From initial discovery to launch and ongoing SEO/SEM or offline branding maintenance, we partner closely with clients in India, USA, UAE, Muscat, Russia, and the UK to deliver measurable outcomes below industry overhead.',
+      body: 'We reject cookie-cutter templates. From initial website designing and digital marketing to custom web applications, e-commerce, and enterprise software, we help businesses start strong, grow steadily, and scale sustainably.',
     },
   ],
 };
@@ -207,31 +241,31 @@ export const PROCESS_STEPS: ProcessStep[] = [
     step: '01',
     title: 'Discovery & Requirement Audit',
     description:
-      'We analyze your business objectives, audience, competitive landscape, and technical or physical site requirements across digital or pan-India branding touchpoints.',
+      'We analyze your business stage, target audience, competitive landscape, and technical requirements to establish the right digital roadmap.',
   },
   {
     step: '02',
     title: 'Strategy & Information Architecture',
     description:
-      'Our IIM-B & IAMAI-trained strategists structure sitemaps, conversion funnels, SEO keyword maps, or multi-city branding specifications.',
+      'Our IIM-B & IAMAI-trained strategists structure website sitemaps, SEO/SEM keyword roadmaps, conversion funnels, and application architecture.',
   },
   {
     step: '03',
     title: 'Creative Design & Prototyping',
     description:
-      'Custom UI/UX, brand identity, print layouts, or 3D interior & facade concepts crafted without cookie-cutter templates.',
+      'Custom website UI/UX, brand collateral, and print layouts crafted specifically around your audience—never generic templates.',
   },
   {
     step: '04',
-    title: 'Engineering, Production & Execution',
+    title: 'Engineering & Campaign Execution',
     description:
-      'Full-stack CMS/E-Commerce development, SEO/SEM activation, or precision signage and turnkey woodworking at our 20,000 sq ft facility.',
+      'Full-stack Web Application, CMS, E-Commerce, and Custom Software engineering paired with SEO, SEM, and multi-channel marketing activation.',
   },
   {
     step: '05',
-    title: 'QA, Launch & Continuous Growth',
+    title: 'QA, Launch & Continuous Scaling',
     description:
-      'Cross-device testing, single-point pan-India handover, analytics tracking, and proactive maintenance to sustain measurable ROI.',
+      'Cross-device quality assurance, performance optimization, analytics tracking, and ongoing technical & marketing support as you reach enterprise scale.',
   },
 ];
 
@@ -240,35 +274,28 @@ export const CAREER_OPENINGS: CareerOpening[] = [
     role: 'UI Developer',
     positions: 1,
     summary:
-      'Craft responsive, high-performance web interfaces with modern HTML, CSS, JavaScript/React, and meticulous attention to typography and motion.',
+      'Craft responsive, high-performance websites and web application interfaces with modern HTML, CSS, JavaScript/React, and meticulous attention to typography and motion.',
     emailSubject: 'UI Developer Position',
   },
   {
     role: 'PHP / Full-Stack Developer',
     positions: 1,
     summary:
-      'Build scalable web applications, CMS workflows, and enterprise portals alongside founders and product engineering teams.',
+      'Build scalable web applications, CMS workflows, e-commerce backends, and custom software alongside product engineering teams.',
     emailSubject: 'PHP Developer Position',
   },
   {
     role: 'Sales Executive',
     positions: 2,
     summary:
-      'Partner with enterprise and SMB clients across India to scope digital marketing, IT, and pan-India branding engagements.',
+      'Partner with growing businesses and enterprise clients to scope website designing, digital marketing, and IT application engagements.',
     emailSubject: 'Sales Executive Position',
   },
   {
-    role: 'Events & Production Management',
+    role: 'Marketing Manager — Social Media & SEO',
     positions: 1,
     summary:
-      'Coordinate multi-city branding rollouts, signage fabrication schedules, and turnkey event production logistics.',
-    emailSubject: 'Events & Production Management',
-  },
-  {
-    role: 'Marketing Manager — Social Media',
-    positions: 1,
-    summary:
-      'Lead content calendars, paid social acquisition, SEO/SEM reporting, and campaign ROI across B2B and consumer accounts.',
+      'Lead digital campaigns, content calendars, SEO/SEM reporting, and measurable acquisition across B2B and consumer accounts.',
     emailSubject: 'Marketing Manager - Social Media',
   },
 ];
@@ -276,20 +303,20 @@ export const CAREER_OPENINGS: CareerOpening[] = [
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
     title: 'Digital Marketing Trends You Cannot Ignore',
-    category: 'Digital Marketing',
+    category: 'Marketing Solutions',
     summary:
-      'How integrated SEO, high-intent landing pages, and regional brand consistency turn website traffic into qualified enterprise leads.',
+      'How integrated SEO, high-intent landing pages, and consistent brand messaging turn website traffic into qualified leads.',
     highlights: [
       'Align organic SEO with measurable SEM conversion funnels',
       'Design mobile-first landing pages with fast load performance',
-      'Unify digital touchpoints with offline print and signage',
+      'Combine digital visibility with targeted traditional outreach',
     ],
   },
   {
     title: 'Bringing Your Business Online Without Costly Mistakes',
-    category: 'Web & E-Commerce',
+    category: 'IT Solutions',
     summary:
-      'Why choosing the right CMS architecture, payment gateway setup, and scalable hosting saves maintenance overhead over years.',
+      'Why choosing the right CMS architecture, payment gateway setup, and scalable hosting saves maintenance overhead as you grow.',
     highlights: [
       'Empower non-technical teams with clean CMS publishing',
       'Integrate reliable domestic and international payment gateways',
@@ -297,14 +324,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
   },
   {
-    title: 'Single-Vendor Execution for Pan-India Branding',
-    category: 'All India Branding',
+    title: 'From Starter Website to Custom Enterprise Application',
+    category: 'Application Development',
     summary:
-      'How centralized design adaptation and regional fabrication ensure identical brand quality across metros and tier-2 cities.',
+      'How businesses evolve from foundational websites into integrated web applications, automated workflows, and custom software.',
     highlights: [
-      'Consistent color accuracy across backlit, frontlit & SS signage',
-      'Reduced coordination friction with one accountable partner',
-      'End-to-end site audit, installation & maintenance',
+      'Start with a clean, fast digital foundation built for clarity',
+      'Add CMS, e-commerce, and portal workflows as demand grows',
+      'Scale into custom software tailored for enterprise operations',
     ],
   },
 ];
@@ -314,32 +341,43 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     id: 'marketing',
     index: '01',
     title: 'Marketing Solutions',
-    tagline: 'Digital/Online Marketing & Traditional/Offline Marketing',
+    tagline: 'Website Designing, Digital & Social Media Marketing, SEO/SEM & Print Media',
     accent: 'green',
-    tags: ['Digital Marketing', 'SEO / SEM', 'Offline & Print'],
+    tags: ['Website Designing', 'SEO / SEM', 'Digital & Offline Marketing'],
     description:
-      'These days, entrepreneurs are adopting various ways to enhance their business. Online and offline marketing work together to attract audiences, strengthen brand presence, and generate measurable business outcomes.',
+      'Establish a high-credibility brand presence and reach your ideal customers through strategic website designing, search engine visibility, digital campaigns, and cohesive traditional & print collateral.',
     subServices: [
       {
-        title: 'Digital / Online Marketing & SEO / SEM',
+        title: 'Digital Marketing & Website Designing',
         summary:
-          'Search Engine Optimization, Search Engine Marketing, social media marketing, email marketing, and landing page design tailored for domestic and international reach.',
+          'Custom-designed websites paired with digital and social media marketing strategies built to attract audiences, strengthen trust, and convert visitors.',
         details: [
-          'Web Application Development & Responsive Websites',
-          'SEO (Search Engine Optimization) & SEM (Search Engine Marketing)',
-          'Email Marketing & Landing Page Design',
-          'Domain Registration & Hosting',
+          'Website Designing & Responsive Web Experiences',
+          'Digital Marketing Strategy & Campaign Execution',
+          'Social Media Marketing & Audience Engagement',
+          'Landing Page Design & Email Marketing',
+        ],
+      },
+      {
+        title: 'Search Engine Optimization (SEO) & SEM',
+        summary:
+          'Organic search engineering and targeted Search Engine Marketing (SEM) designed to capture high-intent searches across local and global markets.',
+        details: [
+          'Search Engine Optimization (SEO) — On-Page & Technical Audits',
+          'Search Engine Marketing (SEM) & Paid Search Campaigns',
+          'Keyword Strategy, Analytics & Conversion Tracking',
+          'Sustainable Ranking Growth & Lead Generation',
         ],
       },
       {
         title: 'Traditional / Offline Marketing & Print Media',
         summary:
-          'High-aesthetic, functional print media and outdoor brand communication designed to reinforce brand identity across physical touchpoints.',
+          'Thoughtfully designed offline marketing and print media promotional materials that keep your brand memorable across every physical touchpoint.',
         details: [
-          'Outdoor Advertisement (Billboards, Buses, Transit)',
-          'In-Shop Branding & Retail Environment Decor',
-          'Brochures, 3-Fold Flyers, Newsletters & Corporate Stationery',
-          'Promotional Products, Video Production & V-Effects',
+          'Traditional / Offline Marketing Campaigns',
+          'Print Media Design (Brochures, 3-Fold Flyers & Newsletters)',
+          'Catalogues, Corporate Stationery & Promotional Materials',
+          'Brand Consistency Across Print & Digital Channels',
         ],
       },
     ],
@@ -348,96 +386,43 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     id: 'it-solutions',
     index: '02',
     title: 'IT Solutions',
-    tagline: 'CMS Development, E-Commerce & Custom Software',
+    tagline: 'Web Applications, CMS, E-Commerce & Custom Software Development',
     accent: 'red',
-    tags: ['CMS Development', 'E-Commerce', 'Software Consulting'],
+    tags: ['Web Applications', 'CMS & E-Commerce', 'Custom Software'],
     description:
-      'A team of specialized, experienced software architects and developers working together to deliver scalable, standard-compliant IT solutions.',
+      'Specialized software architects and engineers building scalable web applications, flexible CMS sites, secure e-commerce storefronts, and custom software that power businesses from launch to enterprise scale.',
     subServices: [
       {
-        title: 'CMS Website Development',
+        title: 'Web Application & Application Development',
         summary:
-          'Flexible Content Management System workflows (WordPress, Joomla, and custom CMS) that reduce maintenance cost and let teams update news, pricing, and press releases effortlessly.',
+          'End-to-end web application and business application engineering built for speed, reliability, and seamless user workflows.',
         details: [
-          'Password-Protected Administrative Control Panels',
-          'WordPress & Joomla Customization & Maintenance',
-          'No HTML or Programming Knowledge Required to Update Content',
+          'Web Application Development & Interactive Client Portals',
+          'Full-Lifecycle Application Development & API Integration',
+          'Responsive UI Engineering & Cloud-Ready Architecture',
+          'Ongoing Application Maintenance & Performance Scaling',
         ],
       },
       {
-        title: 'E-Commerce Website Development',
+        title: 'CMS & E-Commerce Website Development',
         summary:
-          'End-to-end B2B and B2C e-commerce platforms offering 24/7 access, instant product and stock updates, and secure international transaction processing.',
+          'Easy-to-manage CMS websites and robust B2B/B2C e-commerce stores enabling effortless updates and 24/7 secure online transactions.',
         details: [
-          'E-Commerce Revamping & Shopping Cart Customization',
+          'CMS Website Development (WordPress, Custom & Headless CMS)',
+          'Password-Protected Admin Controls with Zero-Code Content Updates',
+          'E-Commerce Website Development & Shopping Cart Customization',
           'PayPal, WorldPay & International Payment Gateway Integration',
-          'PHP, ASP.NET, JSP, Perl with Oracle, MSSQL & MySQL Backends',
         ],
       },
       {
-        title: 'Software Development & Consulting',
+        title: 'Custom Software Development',
         summary:
-          'Online and offline application development from small to medium scale, technical evaluation, and digital transformation consulting.',
+          'Tailored software solutions engineered around your exact operational workflows, data architecture, and long-term enterprise growth.',
         details: [
-          'Custom Web & Internet Application Development',
-          'Technical Evaluation & Placement Support',
-          'Software Consulting for Digital Transformation Goals',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'all-india-branding',
-    index: '03',
-    title: 'All India Branding',
-    tagline: '360° Advertising & Custom Sign Makers with Pan-India Execution',
-    accent: 'green',
-    tags: ['Internal Signage', 'External Signage', 'Hoardings'],
-    description:
-      'With 15+ years of branding experience and partner offices across all regions, Taarruni executes uniform, flawless branding and signage solutions across India from one single point of contact.',
-    subServices: [
-      {
-        title: 'Internal & External Signage',
-        summary:
-          'Custom architectural, directional, and storefront signages engineered to reinforce corporate identity, guide visitors, and convert foot traffic.',
-        details: [
-          'Backlit Boards & Frontlit Boards',
-          'Acrylic Letter-Cut & SS Fabricated Sign Boards',
-          'Architectural, Information, Direction & Safety Signs',
-          'Acrylic & Metal Point-of-Sale Display Products',
-        ],
-      },
-      {
-        title: 'Hoardings & Outdoor Branding',
-        summary:
-          'Large-format hoardings, trade sign boards, wall branding, and point-of-sale outdoor installations executed nationwide with uniform design adaptation.',
-        details: [
-          'Pan-India Hoardings & Outdoor Campaigns',
-          'Trade Sign Boards & Wall Branding',
-          'Single-Vendor Design Adaptation & Nationwide Execution',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'architectural-civil',
-    index: '04',
-    title: 'Architectural & Civil',
-    tagline: 'Turnkey Interior, Exterior, Facade & Specialty Furniture',
-    accent: 'red',
-    tags: ['Commercial', 'Educational Institutions', 'Residential'],
-    description:
-      'Started in 2013 when Mr. Jagannath (50+ years of experience with L&T, Brigade, Raheja, Big Bazaar, Ryan International School) joined alongside Senior Interior Designer Mr. Aravind Kothari (15+ years experience).',
-    subServices: [
-      {
-        title: 'Turnkey Post-Construction & Space Design',
-        summary:
-          'One-stop solution for construction, specialty interiors, facade designing and installation, and custom furniture across commercial, educational, and residential spaces.',
-        details: [
-          'Dedicated In-House Team of Architects & Interior Designers',
-          '20,000 sq ft Automated Woodworking & Metal Manufacturing Setup',
-          '12 Years On-Ground Experience with 100+ Projects Executed Across India',
-          'Bespoke Campus & Space Design Without Cookie-Cutter Templates',
+          'Custom Software Development for Business Operations',
+          'Database Design (MySQL, MSSQL, Oracle) & Backend Engineering',
+          'Workflow Automation & Enterprise System Integration',
+          'Technical Evaluation & Scalable Architecture Consulting',
         ],
       },
     ],
@@ -447,122 +432,95 @@ export const SERVICE_PILLARS: ServicePillar[] = [
 export const FEATURED_PORTFOLIO: PortfolioItem[] = [
   {
     id: 'adarsh',
-    title: 'Adarsh Foundation',
-    category: 'Web Design',
-    subtitle: 'adarshfoundation.org',
+    title: 'Adarsh Foundation & Corporate Web Presence',
+    category: 'Website Designing',
+    subtitle: 'adarshfoundation.org · Responsive Web Design',
     description:
-      'Custom web design and digital presence built for Adarsh Foundation, balancing clear information hierarchy with accessible user experience.',
+      'Custom website designing and accessible digital experience crafted for Adarsh Foundation alongside corporate, healthcare, and education websites.',
     image: assetPath('images/taarruni_web_showcase_1796106280661.jpg'),
     isWide: true,
   },
   {
-    id: 'all-india-signage',
-    title: 'Pan-India Architectural & Trade Signage',
-    category: 'Branding',
-    subtitle: 'Internal, External & Backlit Signage Execution',
-    description:
-      'Custom SS fabricated, acrylic letter-cut, backlit, and directional signage executed across India from a single design and production point.',
-    image: assetPath('images/taarruni_branding_signage_1796106280496.jpg'),
-  },
-  {
-    id: 'print-collateral',
-    title: 'EMRI, Sevakirana & Ananyaa Print Collateral',
-    category: 'Print Media',
-    subtitle: 'Newsletters, 3-Fold Flyers, Brochures & Tent Cards',
-    description:
-      'Print media identity systems including EMRI Newsletter Design, Sevakirana 3-Fold Flyer, Ananyaa International School Brochure, and Lincoln Catalogue.',
-    image: assetPath('images/taarruni_print_media_1796106281084.jpg'),
-  },
-  {
-    id: 'turnkey-interiors',
-    title: 'Commercial & Educational Campus Interiors',
-    category: 'Interior Designing',
-    subtitle: 'Turnkey Facade, Space Design & Custom Furniture',
-    description:
-      'Specialty interiors, facade installation, and custom woodworking and metal furniture manufactured at our 20,000 sq ft facility.',
-    image: assetPath('images/taarruni_interior_design_1796106281349.jpg'),
-  },
-  {
     id: 'digital-sem',
     title: 'Digital Marketing, SEO & SEM Campaigns',
-    category: 'Web Design',
+    category: 'SEO / Digital Marketing',
     subtitle: 'Amoolya, Maangalya, Manifest, Hamlin Harkins & RNSIT',
     description:
-      'Integrated web engineering, CMS deployment, and search marketing campaigns supporting corporate, healthcare, and education clients.',
+      'Integrated SEO, search engine marketing, social media campaigns, and print collateral supporting corporate, real estate, finance, and education clients.',
     image: assetPath('images/taarruni_digital_marketing_1796106284508.jpg'),
+  },
+  {
+    id: 'app-development',
+    title: 'Web Applications, CMS & E-Commerce Portals',
+    category: 'Application Development',
+    subtitle: 'Akka-2014, Amartech, Diqutech, Datron & Boardwise',
+    description:
+      'Custom web applications, CMS-managed sites, and scalable business platforms built for reliable domestic and international operations.',
+    image: assetPath('images/taarruni_studio_showcase_1796106280748.jpg'),
   },
 ];
 
 export const FULL_PORTFOLIO_DIRECTORY: {
-  category: 'Web Design' | 'Print Media' | 'Branding' | 'Interior Designing';
+  category: FeaturedPortfolioCategory;
   items: { name: string; detail: string; url?: string }[];
 }[] = [
   {
-    category: 'Web Design',
+    category: 'Website Designing',
     items: [
       { name: 'Adarsh', detail: 'adarshfoundation.org', url: 'https://adarshfoundation.org' },
-      { name: 'Akka-2014', detail: 'www.akkaonline.org/2014/', url: 'https://www.akkaonline.org/2014/' },
-      { name: 'Amartech', detail: 'amartech.org', url: 'https://amartech.org' },
-      { name: 'Amoolya', detail: 'amoolyasystems.com', url: 'https://amoolyasystems.com' },
-      { name: 'Anen', detail: 'anen.in', url: 'https://anen.in' },
       { name: 'Aarna Clinic', detail: 'aarnaclinic.com', url: 'https://aarnaclinic.com' },
+      { name: 'Anen', detail: 'anen.in', url: 'https://anen.in' },
       { name: 'Bhoomika', detail: 'bhoomikahousing.net', url: 'https://bhoomikahousing.net' },
       { name: 'Bluesquareindia', detail: 'bluesquareindia.com', url: 'https://bluesquareindia.com' },
-      { name: 'Boardwise', detail: 'boardwise.biz', url: 'https://boardwise.biz' },
       { name: 'Corporate Leisure', detail: 'corporateleisure.co.in', url: 'https://corporateleisure.co.in' },
-      { name: 'Datron', detail: 'datron.co.in', url: 'https://datron.co.in' },
       { name: 'Deepthi Printers', detail: 'deepthiprinters.com', url: 'https://deepthiprinters.com' },
-      { name: 'Digimaron', detail: 'digimaron.com', url: 'https://digimaron.com' },
-      { name: 'Diqutech', detail: 'diqutech.com', url: 'https://diqutech.com' },
-      { name: 'Hamlin Harkins', detail: 'hamlinharkins.com', url: 'https://hamlinharkins.com' },
       { name: 'Idagunji', detail: 'idagunji.org', url: 'https://idagunji.org' },
       { name: 'Jana House of Children', detail: 'janahouseofchildren.com', url: 'https://janahouseofchildren.com' },
       { name: 'Justlaw', detail: 'justlaw.co.in', url: 'https://justlaw.co.in' },
-      { name: 'Laveena Engg', detail: 'laveenaengg.com', url: 'https://laveenaengg.com' },
-      { name: 'Maangalya', detail: 'maangalyadevelopers.com', url: 'https://maangalyadevelopers.com' },
-      { name: 'Manifest', detail: 'manifestinvestments.co.in', url: 'https://manifestinvestments.co.in' },
       { name: 'Medhapuc', detail: 'medhapuc.com', url: 'https://medhapuc.com' },
-      { name: 'Onam', detail: 'onamfragrances.com', url: 'https://onamfragrances.com' },
       { name: 'Passionfruit', detail: 'passionfruitclinic.com', url: 'https://passionfruitclinic.com' },
-      { name: 'Reichenbacher', detail: 'reichenbacher.co.in', url: 'https://reichenbacher.co.in' },
-      { name: 'RNSIT', detail: 'rnsitmba.ac.in', url: 'https://rnsitmba.ac.in' },
       { name: 'Robert Weis', detail: 'robertweis.us', url: 'https://robertweis.us' },
-      { name: 'RP Aromas', detail: 'rparomas.com', url: 'https://rparomas.com' },
-      { name: 'Safetechin', detail: 'safetechin.com', url: 'https://safetechin.com' },
-      { name: 'Siddhi Kabel', detail: 'siddhikabel.com', url: 'https://siddhikabel.com' },
       { name: 'Tanoti', detail: 'tanoti.co.in', url: 'https://tanoti.co.in' },
     ],
   },
   {
-    category: 'Print Media',
+    category: 'SEO / Digital Marketing',
     items: [
-      { name: 'Newsletter Design of EMRI', detail: 'Editorial Print Layout' },
-      { name: '3-Fold Flyer Design of Sevakirana', detail: 'Corporate Flyer' },
-      { name: 'Brochure Design of Ananyaa International School', detail: 'Institutional Brochure' },
-      { name: 'Tent Design of Ananyaa International School', detail: 'Display Print' },
-      { name: 'Brochure Design of Lincoln', detail: 'Industrial Catalogue' },
-      { name: 'Ferns Estates & Resorts', detail: 'Brochure & Outdoor Hoarding' },
-      { name: 'Graco & Broadcom', detail: 'Corporate Product Collateral' },
-      { name: 'Unilever & Mapei', detail: 'Industrial Print Systems' },
+      { name: 'Amoolya', detail: 'amoolyasystems.com', url: 'https://amoolyasystems.com' },
+      { name: 'Digimaron', detail: 'digimaron.com', url: 'https://digimaron.com' },
+      { name: 'Hamlin Harkins', detail: 'hamlinharkins.com', url: 'https://hamlinharkins.com' },
+      { name: 'Maangalya', detail: 'maangalyadevelopers.com', url: 'https://maangalyadevelopers.com' },
+      { name: 'Manifest', detail: 'manifestinvestments.co.in', url: 'https://manifestinvestments.co.in' },
+      { name: 'Onam', detail: 'onamfragrances.com', url: 'https://onamfragrances.com' },
+      { name: 'RNSIT', detail: 'rnsitmba.ac.in', url: 'https://rnsitmba.ac.in' },
+      { name: 'RP Aromas', detail: 'rparomas.com', url: 'https://rparomas.com' },
     ],
   },
   {
-    category: 'Branding',
+    category: 'Application Development',
     items: [
-      { name: 'Internal Signage', detail: 'Wayfinding, Information & Safety Signs' },
-      { name: 'External Signage', detail: 'Backlit, Frontlit & Acrylic Letter-Cut Boards' },
-      { name: 'Hoardings & Outdoor Branding', detail: 'Pan-India Outdoor & Wall Branding' },
-      { name: 'Trade & POS Displays', detail: 'SS Fabricated & Metal Display Products' },
+      { name: 'Akka-2014', detail: 'www.akkaonline.org/2014/', url: 'https://www.akkaonline.org/2014/' },
+      { name: 'Amartech', detail: 'amartech.org', url: 'https://amartech.org' },
+      { name: 'Boardwise', detail: 'boardwise.biz', url: 'https://boardwise.biz' },
+      { name: 'Datron', detail: 'datron.co.in', url: 'https://datron.co.in' },
+      { name: 'Diqutech', detail: 'diqutech.com', url: 'https://diqutech.com' },
+      { name: 'Laveena Engg', detail: 'laveenaengg.com', url: 'https://laveenaengg.com' },
+      { name: 'Reichenbacher', detail: 'reichenbacher.co.in', url: 'https://reichenbacher.co.in' },
+      { name: 'Safetechin', detail: 'safetechin.com', url: 'https://safetechin.com' },
+      { name: 'Siddhi Kabel', detail: 'siddhikabel.com', url: 'https://siddhikabel.com' },
     ],
   },
-  {
-    category: 'Interior Designing',
-    items: [
-      { name: 'Commercial Spaces', detail: 'Corporate Interiors & Specialty Facades' },
-      { name: 'Educational Institutions', detail: 'Campus Design & Custom Furniture' },
-      { name: 'Residential Projects', detail: 'Turnkey Interior & Woodworking Execution' },
-    ],
-  },
+];
+
+export const HISTORICAL_PRINT_ARCHIVE: { name: string; detail: string }[] = [
+  { name: 'Newsletter Design of EMRI', detail: 'Editorial Print Layout' },
+  { name: '3-Fold Flyer Design of Sevakirana', detail: 'Corporate Flyer' },
+  { name: 'Brochure Design of Ananyaa International School', detail: 'Institutional Brochure' },
+  { name: 'Tent Design of Ananyaa International School', detail: 'Display Print' },
+  { name: 'Brochure Design of Lincoln', detail: 'Industrial Catalogue' },
+  { name: 'Ferns Estates & Resorts', detail: 'Brochure & Print Collateral' },
+  { name: 'Graco & Broadcom', detail: 'Corporate Product Collateral' },
+  { name: 'Unilever & Mapei', detail: 'Industrial Print Systems' },
 ];
 
 export const CLIENT_ROSTER: ClientBrand[] = [
@@ -718,10 +676,10 @@ export const OFFICES: OfficeLocation[] = [
 ];
 
 export const CONTACT_SERVICE_OPTIONS = [
-  'Web Development',
-  'Digital Marketing / SEO',
-  'Printing',
-  'All India Branding',
-  'IT Solutions / CMS / E-Commerce',
-  'Architectural & Civil',
+  'Website Designing',
+  'Digital Marketing & SEO / SEM',
+  'Traditional Marketing & Print Media',
+  'Web Application & Application Development',
+  'CMS & E-Commerce Development',
+  'Custom Software Development',
 ] as const;

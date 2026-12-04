@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
-import { assetPath, MEGA_MENU_COLUMNS } from '../data/taarruniData';
+import {
+  ALL_INDIA_BRANDING_URL,
+  assetPath,
+  MEGA_MENU_COLUMNS,
+} from '../data/taarruniData';
 import { Link, useRouter } from '../router';
 import { RollingNavText, StaggeredRollingLabel } from './RollingText';
 
@@ -14,8 +18,8 @@ interface NavItem {
 }
 
 const PRIMARY_NAV_ITEMS: NavItem[] = [
-  { id: 'services', label: 'Services', to: '/services', hasMenu: true, badge: '04' },
-  { id: 'portfolio', label: 'Portfolio', to: '/portfolio', badge: '40+' },
+  { id: 'services', label: 'Services', to: '/services', hasMenu: true, badge: '02' },
+  { id: 'portfolio', label: 'Portfolio', to: '/portfolio' },
   { id: 'clients', label: 'Clients', to: '/clients', badge: '77' },
   { id: 'about', label: 'About', to: '/about' },
   { id: 'contact', label: 'Contact', to: '/contact' },
@@ -303,7 +307,7 @@ export default function Navbar() {
                 <div className="w-full max-w-[1920px] mx-auto px-5 sm:px-8 md:px-10 xl:px-[100px] pt-10 pb-10">
                   <div className="flex items-center justify-between pb-6 mb-8 border-b border-[#1F2421]/10">
                     <p className="text-xs font-semibold uppercase tracking-widest text-[#5A605D]">
-                      360° Capabilities & Solutions
+                      Core Offerings · Marketing & IT Solutions
                     </p>
                     <Link
                       to="/services"
@@ -315,7 +319,7 @@ export default function Navbar() {
                     </Link>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-10 xl:gap-20">
+                  <div className="grid grid-cols-2 gap-12 xl:gap-24 max-w-5xl">
                     {MEGA_MENU_COLUMNS.map((col, colIdx) => (
                       <motion.div
                         key={col.title}
@@ -402,6 +406,16 @@ export default function Navbar() {
                       <Link to="/clients#testimonials" onClick={closeAllMenus} className="group">
                         <RollingNavText label="Testimonials" />
                       </Link>
+                      <a
+                        href={ALL_INDIA_BRANDING_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={closeAllMenus}
+                        className="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full bg-white border border-[#1F2421]/15 text-[#C84B3B] hover:border-[#C84B3B] transition-colors"
+                      >
+                        All India Branding
+                        <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                      </a>
 
                       <span className="h-4 w-px bg-[#1F2421]/15" aria-hidden="true" />
 
@@ -468,7 +482,7 @@ export default function Navbar() {
                       >
                         <RollingNavText label="Services" />
                       </span>
-                      <span className="text-sm font-bold text-[#2E6F56] ml-2 mt-0.5">04</span>
+                      <span className="text-sm font-bold text-[#2E6F56] ml-2 mt-0.5">02</span>
                     </Link>
 
                     <button
@@ -512,7 +526,7 @@ export default function Navbar() {
                         }}
                         className="overflow-hidden"
                       >
-                        <div className="pt-2 pb-5 pl-1 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div className="pt-2 pb-5 pl-1 grid grid-cols-1 sm:grid-cols-2 gap-6">
                           {MEGA_MENU_COLUMNS.map((col) => (
                             <div key={col.title}>
                               <p className="text-xs font-semibold uppercase tracking-widest text-[#5A605D] mb-2">
@@ -591,6 +605,16 @@ export default function Navbar() {
                 >
                   Testimonials
                 </Link>
+                <a
+                  href={ALL_INDIA_BRANDING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeAllMenus}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#C84B3B]/35 bg-white text-sm font-medium text-[#C84B3B]"
+                >
+                  All India Branding
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
               </div>
             </nav>
 

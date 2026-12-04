@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Code2,
+  Megaphone,
+} from 'lucide-react';
 import {
   assetPath,
   CLIENT_ROSTER,
@@ -11,6 +19,7 @@ import {
   TESTIMONIALS,
 } from '../data/taarruniData';
 import { Link, useRouter } from '../router';
+import GrowthStorySection from '../components/GrowthStorySection';
 import Hero3DStage, { type HeroThemeConfig } from '../components/Hero3DStage';
 import ParticleCanvas from '../components/ParticleCanvas';
 import RevealOnScroll from '../components/RevealOnScroll';
@@ -26,15 +35,13 @@ const HERO_THEMES: readonly (HeroThemeConfig & { bgGradient: string })[] = [
     accentHex: '#2E6F56',
     accentHoverHex: '#235743',
     caretHex: '#C84B3B',
-    tintSoft: 'rgba(235, 243, 239, 0.72)',
-    glowPrimary: 'rgba(46, 111, 86, 0.24)',
-    glowSecondary: 'rgba(200, 75, 59, 0.14)',
-    ringHex: 'rgba(46, 111, 86, 0.35)',
-    badgeLabel: 'Digital & Print Growth',
-    badgeSub: 'SEO · SEM · Campaigns',
-    metricValue: '360°',
-    metricLabel: 'Online & Offline Reach',
-    particleColors: ['rgba(46,111,86,0.34)', 'rgba(200,75,59,0.22)', 'rgba(31,36,33,0.16)'],
+    tintSoft: 'rgba(235, 243, 239, 0.78)',
+    glowPrimary: 'rgba(46, 111, 86, 0.22)',
+    glowSecondary: 'rgba(200, 75, 59, 0.12)',
+    ringHex: 'rgba(46, 111, 86, 0.34)',
+    badgeLabel: 'Marketing Solutions',
+    badgeSub: 'Web Design · SEO / SEM · Print',
+    particleColors: ['rgba(46,111,86,0.32)', 'rgba(200,75,59,0.20)', 'rgba(31,36,33,0.14)'],
   },
   {
     id: 'it-solutions',
@@ -43,32 +50,13 @@ const HERO_THEMES: readonly (HeroThemeConfig & { bgGradient: string })[] = [
     accentHex: '#234E70',
     accentHoverHex: '#1A3B56',
     caretHex: '#2E6F56',
-    tintSoft: 'rgba(235, 242, 250, 0.78)',
-    glowPrimary: 'rgba(35, 78, 112, 0.22)',
+    tintSoft: 'rgba(235, 242, 250, 0.82)',
+    glowPrimary: 'rgba(35, 78, 112, 0.20)',
     glowSecondary: 'rgba(46, 111, 86, 0.14)',
-    ringHex: 'rgba(35, 78, 112, 0.36)',
-    badgeLabel: 'Web & Enterprise Tech',
-    badgeSub: 'CMS · E-Commerce · Apps',
-    metricValue: '50+',
-    metricLabel: 'Man Years Engineering',
-    particleColors: ['rgba(35,78,112,0.34)', 'rgba(46,111,86,0.22)', 'rgba(31,36,33,0.16)'],
-  },
-  {
-    id: 'all-india-branding',
-    title: HERO_SPECIALTIES[2],
-    bgGradient: 'linear-gradient(155deg, #FCEEEB 0%, #FFF7F5 52%, #FAF9F6 100%)',
-    accentHex: '#C84B3B',
-    accentHoverHex: '#A73B2D',
-    caretHex: '#2E6F56',
-    tintSoft: 'rgba(251, 238, 236, 0.78)',
-    glowPrimary: 'rgba(200, 75, 59, 0.22)',
-    glowSecondary: 'rgba(214, 134, 72, 0.16)',
-    ringHex: 'rgba(200, 75, 59, 0.36)',
-    badgeLabel: 'Pan-India Execution',
-    badgeSub: 'Signage · Hoardings · Facade',
-    metricValue: '100+',
-    metricLabel: 'Turnkey India Rollouts',
-    particleColors: ['rgba(200,75,59,0.34)', 'rgba(46,111,86,0.20)', 'rgba(31,36,33,0.16)'],
+    ringHex: 'rgba(35, 78, 112, 0.34)',
+    badgeLabel: 'IT Solutions',
+    badgeSub: 'Web Apps · CMS · E-Commerce',
+    particleColors: ['rgba(35,78,112,0.32)', 'rgba(46,111,86,0.20)', 'rgba(31,36,33,0.14)'],
   },
 ];
 
@@ -216,6 +204,37 @@ export default function HomePage() {
           style={{ backgroundColor: activeHeroTheme.glowSecondary }}
         />
 
+        {/* Subtle harmonizing architectural arcs behind the 3D stage */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 720 520"
+          fill="none"
+          className="pointer-events-none hidden lg:block absolute top-0 right-0 w-[680px] h-[520px] opacity-40 z-0"
+        >
+          <circle
+            cx="470"
+            cy="245"
+            r="175"
+            stroke={activeHeroTheme.ringHex}
+            strokeWidth="1"
+            strokeDasharray="6 6"
+          />
+          <circle
+            cx="470"
+            cy="245"
+            r="235"
+            stroke={activeHeroTheme.ringHex}
+            strokeOpacity="0.45"
+            strokeWidth="1"
+          />
+          <path
+            d="M280 420 Q460 360 680 390"
+            stroke={activeHeroTheme.ringHex}
+            strokeOpacity="0.4"
+            strokeWidth="1.2"
+          />
+        </svg>
+
         <div className="w-full max-w-[1920px] mx-auto px-5 sm:px-8 md:px-10 xl:px-[100px] relative z-10 flex flex-col justify-between gap-10 md:gap-12 xl:gap-14">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -281,7 +300,7 @@ export default function HomePage() {
                     transition={{ duration: 0.72, ease: EASE_HERO, delay: 0.2 }}
                     className="block"
                   >
-                    is what we are known for.
+                    to establish, grow & scale.
                   </motion.span>
                 </span>
               </h1>
@@ -293,8 +312,9 @@ export default function HomePage() {
                   transition={{ duration: 0.72, ease: EASE_HERO, delay: 0.34 }}
                   className="text-[clamp(1rem,1.4vw,1.42rem)] leading-[1.55] text-[#5A605D] text-balance"
                 >
-                  Taarruni Design Solutions (TDS) — A leading Digital Marketing, IT Solutions, and All
-                  India Branding company, incorporated in 2005 at Bangalore, India.
+                  Taarruni Design Solutions (TDS) — Incorporated in 2005 at Bangalore, India.
+                  Helping businesses establish their foundation, grow visibility, and scale through
+                  focused Marketing and IT Solutions.
                 </motion.p>
               </div>
             </div>
@@ -403,8 +423,8 @@ export default function HomePage() {
                   className="font-display font-medium text-[#1F2421] leading-[1.1] tracking-[-0.025em] text-balance"
                   style={{ fontSize: 'clamp(1.75rem, 3.6vw, 3.75rem)' }}
                 >
-                  Creative, cost-effective IT, multimedia, and branding solutions built for Bangalore
-                  and international markets.
+                  Creative, cost-effective marketing and IT solutions built for Bangalore and
+                  international markets.
                 </h2>
               </div>
               <div className="lg:col-span-4 lg:text-right">
@@ -454,15 +474,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Interactive Services Sweep Rows (Each clicks to dedicated Service Detail page) */}
-      <section className="bg-white py-20 md:py-28">
+      {/* 4. Focused Two-Pillar Services Section: Marketing Solutions + IT Solutions */}
+      <section className="bg-white py-20 md:py-28 border-b border-[#1F2421]/10">
         <div className="w-full max-w-[1920px] mx-auto px-5 sm:px-8 md:px-10 xl:px-[100px]">
           <RevealOnScroll>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-20">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-16">
               <div>
                 <div className="flex items-center gap-4 mb-5">
                   <span className="text-sm font-medium uppercase tracking-widest text-[#5A605D]">
-                    Services
+                    Services · 02 Core Divisions
                   </span>
                   <span className="h-px w-24 bg-[#1F2421]/15" aria-hidden="true" />
                 </div>
@@ -470,7 +490,7 @@ export default function HomePage() {
                   className="font-display font-medium text-[#1F2421] leading-[1.08] tracking-[-0.025em] max-w-4xl text-balance"
                   style={{ fontSize: 'clamp(2rem, 4.2vw, 4.25rem)' }}
                 >
-                  360° measurable IT, marketing, branding & turnkey solutions.
+                  Marketing Solutions & IT Solutions built to establish, grow, and scale.
                 </h2>
               </div>
 
@@ -484,60 +504,120 @@ export default function HomePage() {
               </Link>
             </div>
           </RevealOnScroll>
-        </div>
 
-        <div className="border-b border-[#C84B3B]/35">
-          {SERVICE_PILLARS.map((pillar) => {
-            const isGreen = pillar.accent === 'green';
-            const borderColor = isGreen ? 'border-t-[#2E6F56]/45' : 'border-t-[#C84B3B]/45';
-            const bgSweepColor = isGreen ? 'bg-[#2E6F56]' : 'bg-[#C84B3B]';
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {SERVICE_PILLARS.map((pillar, idx) => {
+              const isMarketing = pillar.id === 'marketing';
+              const accentHex = isMarketing ? '#2E6F56' : '#234E70';
+              const softSurface = isMarketing ? '#F3FAF6' : '#F2F6FB';
+              const borderTint = isMarketing
+                ? 'rgba(46, 111, 86, 0.22)'
+                : 'rgba(35, 78, 112, 0.22)';
+              const PillarIcon = isMarketing ? Megaphone : Code2;
 
-            return (
-              <div
-                key={pillar.id}
-                className={`abox-service-row group border-t ${borderColor} bg-white`}
-              >
-                <div className={`abox-service-bg ${bgSweepColor}`} aria-hidden="true" />
+              return (
+                <RevealOnScroll key={pillar.id} delay={idx * 0.08}>
+                  <article
+                    style={{ backgroundColor: softSurface, borderColor: borderTint }}
+                    className="h-full rounded-3xl border p-7 sm:p-10 flex flex-col justify-between gap-8 shadow-2xs hover:shadow-md transition-shadow"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-4 mb-6">
+                        <div className="inline-flex items-center gap-3">
+                          <span
+                            className="w-12 h-12 rounded-2xl bg-white border flex items-center justify-center shadow-2xs"
+                            style={{ borderColor: borderTint, color: accentHex }}
+                          >
+                            <PillarIcon className="w-5 h-5" aria-hidden="true" />
+                          </span>
+                          <div>
+                            <span
+                              className="block font-mono text-xs font-bold tracking-widest uppercase"
+                              style={{ color: accentHex }}
+                            >
+                              Category {pillar.index}
+                            </span>
+                            <h3 className="font-display text-2xl sm:text-3xl font-medium text-[#1F2421] leading-tight">
+                              {pillar.title}
+                            </h3>
+                          </div>
+                        </div>
+                      </div>
 
-                <Link
-                  to={`/services/${pillar.id}`}
-                  className="relative z-10 w-full text-left max-w-[1920px] mx-auto px-5 sm:px-8 md:px-10 xl:px-[100px] py-10 md:py-14 flex flex-col lg:grid lg:grid-cols-12 lg:items-center gap-6 lg:gap-8 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#2E6F56]"
-                >
-                  <div className="lg:col-span-7 flex items-baseline gap-4 md:gap-8 min-w-0">
-                    <span className="abox-service-index font-mono tabular-nums text-sm md:text-base text-[#5A605D] shrink-0">
-                      {pillar.index}
-                    </span>
-                    <h3
-                      className="abox-service-title font-display font-medium text-[#1F2421] leading-[1.06] tracking-[-0.025em]"
-                      style={{ fontSize: 'clamp(1.85rem, 3.6vw, 4.25rem)' }}
-                    >
-                      {pillar.title}
-                    </h3>
-                  </div>
+                      <p className="text-base text-[#5A605D] leading-relaxed mb-7">
+                        {pillar.description}
+                      </p>
 
-                  <div className="abox-service-meta lg:col-span-5 flex flex-col items-start lg:items-end gap-3.5">
-                    <div className="flex flex-wrap lg:justify-end gap-2">
-                      {pillar.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-[#1F2421]/18 text-[#1F2421] group-hover:border-white/45 group-hover:text-white group-focus-within:border-white/45 group-focus-within:text-white transition-colors whitespace-nowrap"
-                        >
-                          {tag}
-                        </span>
-                      ))}
+                      <div className="space-y-4">
+                        {pillar.subServices.map((sub) => (
+                          <div
+                            key={sub.title}
+                            className="rounded-2xl bg-white/95 border border-[#1F2421]/10 p-5"
+                          >
+                            <div className="flex items-center justify-between gap-3 mb-2.5">
+                              <h4 className="font-display text-base sm:text-lg font-semibold text-[#1F2421]">
+                                {sub.title}
+                              </h4>
+                              <Link
+                                to={`/services/${pillar.id}?sub=${encodeURIComponent(sub.title)}`}
+                                aria-label={`Explore ${sub.title}`}
+                                className="text-xs font-semibold hover:underline shrink-0"
+                                style={{ color: accentHex }}
+                              >
+                                Details →
+                              </Link>
+                            </div>
+                            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                              {sub.details.map((detail) => (
+                                <li
+                                  key={detail}
+                                  className="flex items-start gap-2 text-xs sm:text-sm text-[#4A504D]"
+                                >
+                                  <Check
+                                    className="w-3.5 h-3.5 shrink-0 mt-0.5"
+                                    style={{ color: accentHex }}
+                                    aria-hidden="true"
+                                  />
+                                  <span>{detail}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                    <p className="text-sm md:text-base text-[#5A605D] group-hover:text-white/95 group-focus-within:text-white/95 lg:text-right max-w-md transition-colors">
-                      {pillar.tagline} — View Service Details
-                    </p>
-                  </div>
-                </Link>
-              </div>
-            );
-          })}
+
+                    <div className="pt-5 border-t border-[#1F2421]/10 flex flex-wrap items-center justify-between gap-4">
+                      <Link
+                        to={`/services/${pillar.id}`}
+                        style={{ backgroundColor: accentHex }}
+                        className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-white text-sm font-medium hover:opacity-90 transition-opacity"
+                      >
+                        Explore {pillar.title}
+                        <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                      </Link>
+
+                      <Link
+                        to="/contact"
+                        className="text-sm font-semibold text-[#1F2421] hover:underline"
+                      >
+                        Request a Quote →
+                      </Link>
+                    </div>
+                  </article>
+                </RevealOnScroll>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* 5. Approach, Orbital Hire Us & 20+ Years Overview */}
+      {/* 4B. Business Growth Story Section (Transparent background adaptable wrapper) */}
+      <div className="bg-gradient-to-b from-[#FAF9F6] to-white border-b border-[#1F2421]/10">
+        <GrowthStorySection />
+      </div>
+
+      {/* 5. Approach, Orbital Hire Us & 1,000+ Approved Achievement Overview */}
       <section className="bg-white py-12 md:py-20">
         <div className="w-full max-w-[1920px] mx-auto px-5 sm:px-8 md:px-10 xl:px-[100px]">
           <RevealOnScroll>
@@ -631,17 +711,18 @@ export default function HomePage() {
             <RevealOnScroll>
               <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                 <div className="lg:col-span-5">
-                  <p className="text-base font-medium text-[#5A605D] mb-3">
-                    Incorporated in Bangalore
+                  <p className="text-sm font-semibold uppercase tracking-widest text-[#2E6F56] mb-3">
+                    Proven Global Track Record · Est. 2005
                   </p>
                   <h2
                     className="font-display font-medium text-[#1F2421] leading-[0.95] tracking-[-0.03em] tabular-nums"
-                    style={{ fontSize: 'clamp(3.25rem, 6vw, 6.5rem)' }}
+                    style={{ fontSize: 'clamp(3.25rem, 5.5vw, 5.75rem)' }}
                   >
-                    20<sup className="text-[#2E6F56]">+</sup>
-                    <br />
-                    Years
+                    1,000<sup className="text-[#C84B3B]">+</sup>
                   </h2>
+                  <p className="mt-3 text-lg sm:text-xl font-medium text-[#1F2421] max-w-md">
+                    {TAARRUNI_ABOUT.approvedAchievement.label}
+                  </p>
 
                   <div className="mt-8 flex flex-wrap gap-2.5">
                     <Link
@@ -681,12 +762,18 @@ export default function HomePage() {
           </div>
 
           <RevealOnScroll>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#1F2421]/10 rounded-2xl overflow-hidden border border-[#1F2421]/10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#1F2421]/10 rounded-2xl overflow-hidden border border-[#1F2421]/10">
               {TAARRUNI_ABOUT.highlights.map((item, idx) => (
                 <div key={item.label} className="bg-[#FAF9F6] p-6 sm:p-8">
                   <p
                     className={`font-display text-3xl md:text-4xl font-semibold tabular-nums mb-2 ${
-                      idx % 2 === 0 ? 'text-[#2E6F56]' : 'text-[#C84B3B]'
+                      idx === 0
+                        ? 'text-[#2E6F56]'
+                        : idx === 1
+                          ? 'text-[#C84B3B]'
+                          : idx === 2
+                            ? 'text-[#234E70]'
+                            : 'text-[#2E6F56]'
                     }`}
                   >
                     {item.value}

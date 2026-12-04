@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { assetPath } from '../data/taarruniData';
+import { ALL_INDIA_BRANDING_URL, assetPath } from '../data/taarruniData';
 import { Link } from '../router';
 import RevealOnScroll from './RevealOnScroll';
 import { StaggeredRollingLabel } from './RollingText';
@@ -26,8 +26,8 @@ export default function Footer({ showLeadBanner = true }: FooterProps) {
                   >
                     Share your contact detail{' '}
                     <span className="text-[#5A605D]/65">
-                      for Web Development, Digital Marketing, All India Branding, or Turnkey
-                      Interiors.
+                      for Website Designing, Digital Marketing, SEO / SEM, or Custom Web & Software
+                      Development.
                     </span>
                   </p>
                 </div>
@@ -66,9 +66,9 @@ export default function Footer({ showLeadBanner = true }: FooterProps) {
                   />
                 </Link>
                 <p className="mt-5 text-sm text-[#4A504D] leading-relaxed max-w-sm">
-                  Taarruni Design Solutions (TDS) is a leading Multimedia, web solutions provider
-                  and SEM company in India. A one-stop Web solution for web development and
-                  Internet Application Development.
+                  Taarruni Design Solutions (TDS) is a focused Marketing Solutions and IT Solutions
+                  company incorporated in 2005 at Bangalore, helping businesses establish, grow,
+                  and scale worldwide.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   <a
@@ -131,24 +131,35 @@ export default function Footer({ showLeadBanner = true }: FooterProps) {
                 </li>
                 <li>
                   <Link
-                    to="/services/all-india-branding"
+                    to="/services/marketing?sub=Digital%20Marketing%20%26%20Website%20Designing"
                     className="hover:text-[#2E6F56] transition-colors"
                   >
-                    All India Branding
+                    Website Designing & SEO
                   </Link>
                 </li>
                 <li>
                   <Link
-                    to="/services/architectural-civil"
+                    to="/services/it-solutions?sub=Web%20Application%20%26%20Application%20Development"
                     className="hover:text-[#2E6F56] transition-colors"
                   >
-                    Architectural & Civil
+                    Web & App Development
                   </Link>
                 </li>
                 <li>
                   <Link to="/services" className="font-medium text-[#2E6F56] hover:underline">
                     All Services →
                   </Link>
+                </li>
+                <li className="pt-1">
+                  <a
+                    href={ALL_INDIA_BRANDING_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#C84B3B] hover:underline"
+                  >
+                    All India Branding
+                    <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                  </a>
                 </li>
               </ul>
             </div>

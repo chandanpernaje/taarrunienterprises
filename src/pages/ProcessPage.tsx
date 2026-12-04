@@ -11,7 +11,7 @@ export default function ProcessPage() {
         eyebrow="Our Process"
         title="Structured execution,"
         accentWord="fault-free delivery."
-        subtitle="Taarruni Design Solutions follows a disciplined 5-stage workflow across web development, SEO/SEM, pan-India branding, and turnkey interiors."
+        subtitle="Taarruni Design Solutions follows a disciplined 5-stage workflow across website designing, digital marketing, web application development, and custom software."
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Our Process' }]}
         rightSlot={
           <Link
@@ -65,7 +65,7 @@ export default function ProcessPage() {
                 </h3>
                 <p className="text-sm md:text-base text-[#5A605D]">
                   Share your requirements and receive a structured timeline and estimate from our
-                  Bangalore engineering & branding teams.
+                  Bangalore marketing & software engineering teams.
                 </p>
               </div>
               <Link

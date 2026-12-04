@@ -16,13 +16,11 @@ import ContactPage from './pages/ContactPage';
 import PrivacyPage from './pages/PrivacyPage';
 
 const ROUTE_TITLES: Record<string, string> = {
-  '/': 'Taarruni Design Solutions | Digital Marketing, IT Solutions & All India Branding',
+  '/': 'Taarruni Design Solutions | Marketing Solutions & IT Solutions',
   '/about': 'About Us | Taarruni Design Solutions',
   '/services': 'Services | Taarruni Design Solutions',
   '/services/marketing': 'Marketing Solutions | Taarruni Design Solutions',
   '/services/it-solutions': 'IT Solutions | Taarruni Design Solutions',
-  '/services/all-india-branding': 'All India Branding | Taarruni Design Solutions',
-  '/services/architectural-civil': 'Architectural & Civil | Taarruni Design Solutions',
   '/portfolio': 'Portfolio & Work Index | Taarruni Design Solutions',
   '/clients': 'Clients & Testimonials | Taarruni Design Solutions',
   '/process': 'Our Process | Taarruni Design Solutions',
@@ -56,7 +54,7 @@ function AppShell() {
   useEffect(() => {
     document.title =
       ROUTE_TITLES[location.pathname] ??
-      'Taarruni Design Solutions | Digital Marketing, IT Solutions & All India Branding';
+      'Taarruni Design Solutions | Marketing Solutions & IT Solutions';
   }, [location.pathname]);
 
   const scrollToActiveHash = useCallback(() => {

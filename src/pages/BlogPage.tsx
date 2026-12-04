@@ -5,7 +5,12 @@ import { Link } from '../router';
 import PageBanner from '../components/PageBanner';
 import RevealOnScroll from '../components/RevealOnScroll';
 
-const CATEGORIES = ['All', 'Digital Marketing', 'Web & E-Commerce', 'All India Branding'] as const;
+const CATEGORIES = [
+  'All',
+  'Marketing Solutions',
+  'IT Solutions',
+  'Application Development',
+] as const;
 
 export default function BlogPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -21,7 +26,7 @@ export default function BlogPage() {
         eyebrow="Blog & Insights"
         title="Ideas that drive"
         accentWord="digital growth."
-        subtitle="Perspectives from Taarruni’s web architects, SEO/SEM strategists, and pan-India branding specialists."
+        subtitle="Perspectives from Taarruni’s digital marketing strategists, web architects, and application engineering teams."
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Blog' }]}
         rightSlot={
           <Link

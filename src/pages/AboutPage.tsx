@@ -9,21 +9,21 @@ import RevealOnScroll from '../components/RevealOnScroll';
 const ADVANTAGE_CARDS = [
   {
     icon: Sparkles,
-    title: 'Bespoke Craftsmanship',
+    title: 'Bespoke Digital Craft',
     description:
-      'Run-of-the-mill templates have no place in our work. Every web platform, brochure, signage system, or campus interior is tailored to your brand.',
+      'Cookie-cutter templates have no place in our work. Every website, SEO strategy, CMS, and custom web application is built specifically around your business.',
   },
   {
     icon: ShieldCheck,
     title: 'Cost-Effective Precision',
     description:
-      'By keeping overheads low and margins disciplined, our rates remain highly competitive without compromising international quality benchmarks.',
+      'By keeping overheads disciplined and workflows structured, we deliver reliable marketing and IT engineering without inflated agency overhead.',
   },
   {
     icon: Globe2,
-    title: 'Pan-India & Global Reach',
+    title: 'Start, Grow & Enterprise Scale',
     description:
-      'Executing seamlessly across Bangalore, Kolkata, pan-India regional partner networks, and clients in USA, UAE, Muscat, Russia & UK.',
+      'From launching your first website to scaling custom applications across Bangalore, Kolkata, India, USA, UAE, Muscat, Russia & UK.',
   },
 ];
 
@@ -41,10 +41,10 @@ export default function AboutPage() {
         rightSlot={
           <div className="bg-white rounded-2xl border border-[#1F2421]/10 px-7 py-5 shadow-xs">
             <p className="text-xs uppercase tracking-widest text-[#5A605D] mb-1">
-              Incorporated in Bangalore
+              Websites & Web Apps Delivered
             </p>
             <p className="font-display text-4xl font-semibold text-[#2E6F56] tabular-nums">
-              20+ Years
+              1,000+
             </p>
           </div>
         }
@@ -85,7 +85,7 @@ export default function AboutPage() {
             <div className="lg:col-span-7 space-y-6">
               <RevealOnScroll delay={0.08}>
                 <h2 className="font-display text-3xl md:text-4xl font-medium text-[#1F2421] leading-tight">
-                  360° IT, Digital Marketing, All India Branding & Turnkey Architectural Partner
+                  Dedicated Marketing Solutions & IT Solutions Partner Since 2005
                 </h2>
 
                 <div className="space-y-4 text-base md:text-lg text-[#5A605D] leading-[1.7] mt-5">
@@ -149,7 +149,7 @@ export default function AboutPage() {
                   className="font-display font-medium text-[#1F2421] leading-[1.05] tracking-[-0.025em]"
                   style={{ fontSize: 'clamp(2rem, 4.2vw, 4.25rem)' }}
                 >
-                  One Vendor. Uniform Execution. Pan-India & Global.
+                  Establish. Grow. Reach Enterprise Scale.
                 </h2>
               </div>
               <div className="lg:col-span-4 flex lg:justify-end">
